@@ -2,6 +2,10 @@
 
 ## Upcoming Changes
 
+**Full Changelog**: https://github.com/boxofyellow/ConsoleMarkdownRenderer/compare/v0.12.7...main
+
+## [v0.12.7](https://github.com/boxofyellow/ConsoleMarkdownRenderer/releases/tag/v0.12.7)
+
 ### :copilot: Agentic Workflows :copilot:
 - [#363](https://github.com/boxofyellow/ConsoleMarkdownRenderer/pull/363): Allow Dependency Feature Scout to invoke its restricted MCP CLI wrappers and require explicit safe outputs for skipped, empty, or blocked runs.
 - [#362](https://github.com/boxofyellow/ConsoleMarkdownRenderer/pull/362): Make PR subset mirrors maintain the Dependencies changelog entry and table, add a full code-style mirror workflow that preserves generated files, and finalize new mirror PR links with their assigned numbers.
@@ -35,7 +39,7 @@
 - [#367](https://github.com/boxofyellow/ConsoleMarkdownRenderer/pull/367): Bump the nuget-dependencies group with 1 update (`Markdig`)
 - [#366](https://github.com/boxofyellow/ConsoleMarkdownRenderer/pull/366): Bump the github-actions group with 2 updates (`github/codeql-action/init` and `github/codeql-action/analyze`)
 
-**Full Changelog**: https://github.com/boxofyellow/ConsoleMarkdownRenderer/compare/v0.12.6...main
+**Full Changelog**: https://github.com/boxofyellow/ConsoleMarkdownRenderer/compare/v0.12.6...v0.12.7
 
 ## [v0.12.6](https://github.com/boxofyellow/ConsoleMarkdownRenderer/releases/tag/v0.12.6)
 
