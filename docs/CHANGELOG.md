@@ -2,6 +2,13 @@
 
 ## Upcoming Changes
 
+**Full Changelog**: https://github.com/boxofyellow/ConsoleMarkdownRenderer/compare/v0.12.8...main
+
+## [v0.12.8](https://github.com/boxofyellow/ConsoleMarkdownRenderer/releases/tag/v0.12.8)
+
+### :writing_hand: Documentation :writing_hand:
+- [#387](https://github.com/boxofyellow/ConsoleMarkdownRenderer/pull/387): Prepare the v0.12.8 release notes.
+
 ### :package: Dependencies :package:
 
 | Dependency | From | To | Diff |
@@ -11,7 +18,7 @@
 
 - [#386](https://github.com/boxofyellow/ConsoleMarkdownRenderer/pull/386): Use `net8.0`-compatible dependency versions, treat build warnings as errors across all projects, and document the .NET 8 compatibility policy
 
-**Full Changelog**: https://github.com/boxofyellow/ConsoleMarkdownRenderer/compare/v0.12.7...main
+**Full Changelog**: https://github.com/boxofyellow/ConsoleMarkdownRenderer/compare/v0.12.7...v0.12.8
 
 ## [v0.12.7](https://github.com/boxofyellow/ConsoleMarkdownRenderer/releases/tag/v0.12.7)
 
