@@ -178,6 +178,8 @@ options.Headers.Add(FigletTextStyle.Create(
 > If you find yourself needing to use them, please open an issue and we can discuss whether they should be promoted to public API.
 
 
+.NET 8 is retained for compatibility, but as it is outside Microsoft's support window, it will be retained only until .NET 12 is released or maintaining it becomes too burdensome.
+
 ## Supporting packages 
 
 It's also important to give credit where credit is due, this library is really just glue for the following packages

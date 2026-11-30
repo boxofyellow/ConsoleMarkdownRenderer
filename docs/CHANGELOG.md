@@ -2,6 +2,15 @@
 
 ## Upcoming Changes
 
+### :package: Dependencies :package:
+
+| Dependency | From | To | Diff |
+| --- | --- | --- | --- |
+| [Microsoft.Extensions.Http](https://www.nuget.org/packages/Microsoft.Extensions.Http) (`net8.0` only) | `11.0.0` | `10.0.15` | [Diff](https://github.com/dotnet/dotnet/compare/v11.0.0...v10.0.15) |
+| [Microsoft.SourceLink.GitHub](https://www.nuget.org/packages/Microsoft.SourceLink.GitHub) (`net8.0` only) | `11.0.100` | `10.0.404` | [Diff](https://github.com/dotnet/dotnet/compare/v11.0.100...v10.0.404) |
+
+- [#386](https://github.com/boxofyellow/ConsoleMarkdownRenderer/pull/386): Use `net8.0`-compatible dependency versions, treat build warnings as errors across all projects, and document the .NET 8 compatibility policy
+
 **Full Changelog**: https://github.com/boxofyellow/ConsoleMarkdownRenderer/compare/v0.12.7...main
 
 ## [v0.12.7](https://github.com/boxofyellow/ConsoleMarkdownRenderer/releases/tag/v0.12.7)
