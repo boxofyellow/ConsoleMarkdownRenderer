@@ -2,6 +2,9 @@
 
 ## Upcoming Changes
 
+### :writing_hand: Documentation :writing_hand:
+- [#387](https://github.com/boxofyellow/ConsoleMarkdownRenderer/pull/387): Prepare the v0.12.8 release notes.
+
 **Full Changelog**: https://github.com/boxofyellow/ConsoleMarkdownRenderer/compare/v0.12.8...main
 
 ## [v0.12.8](https://github.com/boxofyellow/ConsoleMarkdownRenderer/releases/tag/v0.12.8)
