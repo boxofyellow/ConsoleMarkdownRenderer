@@ -9,7 +9,7 @@
 | [Microsoft.Extensions.Http](https://www.nuget.org/packages/Microsoft.Extensions.Http) (`net8.0` only) | `11.0.0` | `10.0.15` | [Diff](https://github.com/dotnet/dotnet/compare/v11.0.0...v10.0.15) |
 | [Microsoft.SourceLink.GitHub](https://www.nuget.org/packages/Microsoft.SourceLink.GitHub) (`net8.0` only) | `11.0.100` | `10.0.404` | [Diff](https://github.com/dotnet/dotnet/compare/v11.0.100...v10.0.404) |
 
-- [#386](https://github.com/boxofyellow/ConsoleMarkdownRenderer/pull/386): Use `net8.0`-compatible versions of `Microsoft.Extensions.Http` and `Microsoft.SourceLink.GitHub` for `net8.0` builds to address unsupported target framework build warnings
+- [#386](https://github.com/boxofyellow/ConsoleMarkdownRenderer/pull/386): Use `net8.0`-compatible dependency versions and treat build warnings as errors across all projects
 
 **Full Changelog**: https://github.com/boxofyellow/ConsoleMarkdownRenderer/compare/v0.12.7...main
 
