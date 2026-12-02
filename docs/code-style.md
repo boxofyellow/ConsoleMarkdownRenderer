@@ -45,6 +45,8 @@
 - Reuse existing shared test helpers (e.g., `AssertCrossPlatStringMatch`, `AssertTextStylesEqual`) rather than duplicating assertion logic.
 - When all values of an enum must map to a corresponding value (e.g., a static lookup dictionary in `TextStyleExtensions.cs`), build the mapping reflectively using `Enum.GetValues<TEnum>()` rather than hardcoding each case. Pair the mapping with a reflection-based test that fails if any enum value is later added without a corresponding entry (follow the `s_tableBorderMap` and `ValidateEnumCoverage` patterns already established in this repo).
 
+- When inserting new tests, `[DataRow(...)]` entries, or list items next to existing ones, leave the surrounding code unchanged. Do not drop or alter an adjacent `[TestMethod]`, `[DataRow(...)]`, or list item by accident; review the diff for unintended deletions before submitting.
+
 ## References to in-repo guides
 
 - When adding a new console renderer, follow `docs/adding_a_new_renderer.md`.

@@ -2,6 +2,9 @@
 
 ## Upcoming Changes
 
+### :writing_hand: Documentation :writing_hand:
+- Update `docs/code-style.md` with recurring review feedback: keep existing tests, `DataRow`s, and list items intact when inserting new ones.
+
 **Full Changelog**: https://github.com/boxofyellow/ConsoleMarkdownRenderer/compare/v0.12.8...main
 
 ## [v0.12.8](https://github.com/boxofyellow/ConsoleMarkdownRenderer/releases/tag/v0.12.8)
