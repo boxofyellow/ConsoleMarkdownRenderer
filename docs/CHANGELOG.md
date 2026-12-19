@@ -13,9 +13,10 @@
 
 | Dependency | From | To | Diff |
 | --- | --- | --- | --- |
-| [Microsoft.Extensions.Http](https://www.nuget.org/packages/Microsoft.Extensions.Http) (`net10.0` only, `ConsoleMarkdownRenderer.Fakes` and `ConsoleMarkdownRenderer.Spectre.Tests`) | `11.0.0` | `11.0.1` | [Diff](https://github.com/dotnet/dotnet/compare/v11.0.0...v11.0.1) |
+| [Microsoft.Extensions.Http](https://www.nuget.org/packages/Microsoft.Extensions.Http) (`net10.0` only, `ConsoleMarkdownRenderer.Example`, `ConsoleMarkdownRenderer.ExampleTests`, `ConsoleMarkdownRenderer.Fakes`, `ConsoleMarkdownRenderer.Fakes.Tests`, `ConsoleMarkdownRenderer.Spectre.Tests`, and `ConsoleMarkdownRenderer.Tests`) | `11.0.0` | `11.0.1` | [Diff](https://github.com/dotnet/dotnet/compare/v11.0.0...v11.0.1) |
 | [Microsoft.NET.Test.Sdk](https://www.nuget.org/packages/Microsoft.NET.Test.Sdk) | `18.12.0` | `18.13.0` | [Diff](https://github.com/microsoft/vstest/compare/v18.12.0...v18.13.0) |
 
+- [#398](https://github.com/boxofyellow/ConsoleMarkdownRenderer/pull/398): Pin `Microsoft.Extensions.Http` to 11.0.1 in `ConsoleMarkdownRenderer.Example`, `ConsoleMarkdownRenderer.ExampleTests`, `ConsoleMarkdownRenderer.Fakes.Tests`, and `ConsoleMarkdownRenderer.Tests`, keeping their `net8.0` builds on the `net8.0`-compatible version
 - [#397](https://github.com/boxofyellow/ConsoleMarkdownRenderer/pull/397): Bump `Microsoft.Extensions.Http` and `Microsoft.NET.Test.Sdk`, keeping the `net8.0` builds of `ConsoleMarkdownRenderer.Fakes` and `ConsoleMarkdownRenderer.Spectre.Tests` on the `net8.0`-compatible `Microsoft.Extensions.Http` version
 
 **Full Changelog**: https://github.com/boxofyellow/ConsoleMarkdownRenderer/compare/v0.12.8...main
