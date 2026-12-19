@@ -2,6 +2,9 @@
 
 ## Upcoming Changes
 
+### :wrench: Internal Improvements :wrench:
+- [#396](https://github.com/boxofyellow/ConsoleMarkdownRenderer/pull/396): Hide the `net8.0`-only dependency versions from Dependabot, treat MSBuild warnings (such as "doesn't support net8.0") as errors, and document the approach in [`docs/net8_dependency_versions.md`](net8_dependency_versions.md)
+
 **Full Changelog**: https://github.com/boxofyellow/ConsoleMarkdownRenderer/compare/v0.12.8...main
 
 ## [v0.12.8](https://github.com/boxofyellow/ConsoleMarkdownRenderer/releases/tag/v0.12.8)
