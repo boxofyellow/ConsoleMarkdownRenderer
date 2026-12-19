@@ -1,0 +1,13 @@
+<Project>
+
+  <!--
+    Newer major versions of these packages do not support net8.0, but Dependabot keeps proposing them.
+    The versions are wrapped in property functions so Dependabot cannot find a literal version to rewrite.
+    See docs/net8_dependency_versions.md before changing anything here.
+  -->
+  <PropertyGroup>
+    <Net8MicrosoftExtensionsHttpVersion>$([System.String]::Copy('10.0.15'))</Net8MicrosoftExtensionsHttpVersion>
+    <Net8MicrosoftSourceLinkGitHubVersion>$([System.String]::Copy('10.0.404'))</Net8MicrosoftSourceLinkGitHubVersion>
+  </PropertyGroup>
+
+</Project>
