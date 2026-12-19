@@ -9,6 +9,15 @@
 ### :writing_hand: Documentation :writing_hand:
 - [#388](https://github.com/boxofyellow/ConsoleMarkdownRenderer/pull/388): Update `docs/code-style.md` with recurring review feedback: keep existing tests, `DataRow`s, and list items intact when inserting new ones.
 
+### :package: Dependencies :package:
+
+| Dependency | From | To | Diff |
+| --- | --- | --- | --- |
+| [Microsoft.Extensions.Http](https://www.nuget.org/packages/Microsoft.Extensions.Http) (`net10.0` only, `ConsoleMarkdownRenderer.Fakes` and `ConsoleMarkdownRenderer.Spectre.Tests`) | `11.0.0` | `11.0.1` | [Diff](https://github.com/dotnet/dotnet/compare/v11.0.0...v11.0.1) |
+| [Microsoft.NET.Test.Sdk](https://www.nuget.org/packages/Microsoft.NET.Test.Sdk) | `18.12.0` | `18.13.0` | [Diff](https://github.com/microsoft/vstest/compare/v18.12.0...v18.13.0) |
+
+- [#397](https://github.com/boxofyellow/ConsoleMarkdownRenderer/pull/397): Bump `Microsoft.Extensions.Http` and `Microsoft.NET.Test.Sdk`, keeping the `net8.0` builds of `ConsoleMarkdownRenderer.Fakes` and `ConsoleMarkdownRenderer.Spectre.Tests` on the `net8.0`-compatible `Microsoft.Extensions.Http` version
+
 **Full Changelog**: https://github.com/boxofyellow/ConsoleMarkdownRenderer/compare/v0.12.8...main
 
 ## [v0.12.8](https://github.com/boxofyellow/ConsoleMarkdownRenderer/releases/tag/v0.12.8)
