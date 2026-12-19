@@ -2,6 +2,9 @@
 
 ## Upcoming Changes
 
+### :wrench: Internal Improvements :wrench:
+- [#395](https://github.com/boxofyellow/ConsoleMarkdownRenderer/pull/395): Stop running CI twice for PR commits by limiting the CI `push` trigger to `main`, and run PR checks for PRs targeting any branch.
+
 ### :writing_hand: Documentation :writing_hand:
 - [#388](https://github.com/boxofyellow/ConsoleMarkdownRenderer/pull/388): Update `docs/code-style.md` with recurring review feedback: keep existing tests, `DataRow`s, and list items intact when inserting new ones.
 
