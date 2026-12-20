@@ -111,6 +111,7 @@ are **not** interchangeable with `COPILOT_GITHUB_TOKEN`:
 | `GH_AW_GITHUB_TOKEN` | Optional PAT for gh-aw safe-output and Git operations (e.g. opening PRs/issues). | Falls back to `GITHUB_TOKEN` when unset. Needs repo/PR/issue scopes as required by the workflow. |
 | `GH_AW_GITHUB_MCP_SERVER_TOKEN` | Token handed to the GitHub MCP server for read tools (`repos`, `pull_requests`, `issues`). | Falls back to `GH_AW_GITHUB_TOKEN`, then `GITHUB_TOKEN`. |
 | `GH_AW_CI_TRIGGER_TOKEN` | Token used to trigger downstream CI on branches pushed by a workflow. | Only present in workflows that push branches. |
+| `APP_PRIVATE_KEY` (with the `APP_ID` variable) | GitHub App used by the PR mirror workflows to push changes that include workflow files. | See [`agentic_workflow_github_app.md`](agentic_workflow_github_app.md). |
 
 When renewing `COPILOT_GITHUB_TOKEN`, do **not** add repository scopes to it —
 keep those responsibilities on the tokens above.

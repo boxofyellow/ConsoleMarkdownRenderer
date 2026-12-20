@@ -29,6 +29,11 @@ tools:
     toolsets: [context, repos, pull_requests]
 
 safe-outputs:
+  # GITHUB_TOKEN can never push changes under .github/workflows/, so PRs are
+  # created with a GitHub App token. See docs/agentic_workflow_github_app.md.
+  github-app:
+    client-id: ${{ vars.APP_ID }}
+    private-key: ${{ secrets.APP_PRIVATE_KEY }}
   create-pull-request:
     max: 1
     title-prefix: "[pr-subset-mirror] "
@@ -40,6 +45,7 @@ safe-outputs:
     # such as docs/CHANGELOG.md and .github/ workflows). The whole purpose
     # of this workflow is to faithfully mirror an already-reviewed PR.
     protected-files: allowed
+    allow-workflows: true
 
 timeout-minutes: 20
 ---

@@ -87,7 +87,7 @@ test("rerunning finalization verifies an already completed link without another 
 });
 
 const invalidCases = [
-  ["missing new PR", { env: { CREATED_PR_NUMBER: "" } }, /distinct/],
+  ["missing new PR", { env: { CREATED_PR_NUMBER: "" } }, /No mirror PR was created/],
   ["invalid new PR", { env: { CREATED_PR_NUMBER: "bad" } }, /distinct/],
   ["nonpositive new PR", { env: { CREATED_PR_NUMBER: "0" } }, /distinct/],
   ["fractional new PR", { env: { CREATED_PR_NUMBER: "1.5" } }, /distinct/],
