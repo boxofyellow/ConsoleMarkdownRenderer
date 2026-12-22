@@ -29,7 +29,8 @@ tools:
   bash:
     - "git checkout:*"
     - "git diff:*"
-    - "git fetch origin:*"
+    # Copilot matches command + subcommand; "git fetch origin:*" never matches.
+    - "git fetch:*"
     - "git rev-parse:*"
     - "git rm:*"
     - "git show:*"
