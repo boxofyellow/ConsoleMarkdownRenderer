@@ -37,6 +37,15 @@ the agent job, so the agent and the untrusted content it processes cannot use
 it. The `finalize_mirror_changelog` job still uses `GITHUB_TOKEN`, since it
 only edits `docs/CHANGELOG.md`.
 
+## When reading the source PR fails
+
+The GitHub App settings above control publication, not source PR reads. The
+`pr-subset-mirror` workflow uses read-only GitHub tools scoped to this repository.
+It accepts the `none` integrity level because gh-aw's MCP gateway labels PR file
+lists at that level even when the PR metadata is trusted. The workflow still
+treats the file list and all PR content as untrusted data and stops without
+creating a draft if it cannot read the complete file list.
+
 ## Setting up the app
 
 1. Create a GitHub App owned by the repository owner (Settings → Developer
