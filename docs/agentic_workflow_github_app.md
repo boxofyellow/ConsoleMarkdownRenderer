@@ -23,8 +23,10 @@ Both workflows configure `safe-outputs.github-app` and set
 [safe outputs reference](https://github.com/github/gh-aw/blob/main/.github/aw/safe-outputs-content.md).
 The compiled `safe_outputs` and `conclusion` jobs mint a short-lived
 installation token with `actions/create-github-app-token`, scoped to this
-repository only, with these permissions:
+repository only. Between the two jobs, gh-aw requests these permissions:
 
+- Actions: read (conclusion job)
+- Checks: read (conclusion job)
 - Contents: write
 - Issues: write (fallback issues and run-status updates)
 - Pull requests: write
@@ -40,9 +42,11 @@ only edits `docs/CHANGELOG.md`.
 1. Create a GitHub App owned by the repository owner (Settings → Developer
    settings → GitHub Apps → New GitHub App). It needs no webhook and no
    callback URL.
-2. Grant these **repository permissions**: *Contents*, *Issues*,
-   *Pull requests*, and *Workflows*, each set to **Read and write**.
-   *Metadata: Read-only* is added automatically.
+2. Grant these **repository permissions**: *Actions* and *Checks* set to
+   **Read-only**; *Contents*, *Issues*, *Pull requests*, and *Workflows* set to
+   **Read and write**. *Metadata: Read-only* is added automatically.
+   For an existing installation, approve the added *Actions* and *Checks*
+   permissions before running the mirror workflows compiled with gh-aw 1.4.8.
 3. Install the app on `boxofyellow/ConsoleMarkdownRenderer` only.
 4. Store the app's **Client ID** as an Actions repository **variable** named
    `APP_ID`:

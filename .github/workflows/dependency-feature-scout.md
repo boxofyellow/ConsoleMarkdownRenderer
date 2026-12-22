@@ -1,4 +1,5 @@
 ---
+model-routing: false
 on:
   push:
     branches: [main]

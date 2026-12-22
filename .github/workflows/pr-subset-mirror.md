@@ -1,4 +1,5 @@
 ---
+model-routing: false
 imports:
   - shared/mirror-changelog.md
 
