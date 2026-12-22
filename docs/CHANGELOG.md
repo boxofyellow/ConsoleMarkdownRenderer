@@ -24,7 +24,7 @@
 | [github/codeql-action/init](https://github.com/github/codeql-action) | `v4.39.4` | `v4.39.7` | [Diff](https://github.com/github/codeql-action/compare/v4.39.4...v4.39.7) |
 | [github/codeql-action/analyze](https://github.com/github/codeql-action) | `v4.39.4` | `v4.39.7` | [Diff](https://github.com/github/codeql-action/compare/v4.39.4...v4.39.7) |
 
-- [#aw_mirror](https://github.com/boxofyellow/ConsoleMarkdownRenderer/pull/#aw_mirror): Bump `github/codeql-action/init` and `github/codeql-action/analyze` from 4.39.5 to 4.39.7
+- [#412](https://github.com/boxofyellow/ConsoleMarkdownRenderer/pull/412): Bump `github/codeql-action/init` and `github/codeql-action/analyze` from 4.39.5 to 4.39.7
 - [#405](https://github.com/boxofyellow/ConsoleMarkdownRenderer/pull/405): Bump `github/codeql-action/init` and `github/codeql-action/analyze` from 4.39.4 to 4.39.5
 - [#398](https://github.com/boxofyellow/ConsoleMarkdownRenderer/pull/398): Pin `Microsoft.Extensions.Http` to 11.0.1 in `ConsoleMarkdownRenderer.Example`, `ConsoleMarkdownRenderer.ExampleTests`, `ConsoleMarkdownRenderer.Fakes.Tests`, and `ConsoleMarkdownRenderer.Tests`, keeping their `net8.0` builds on the `net8.0`-compatible version
 - [#397](https://github.com/boxofyellow/ConsoleMarkdownRenderer/pull/397): Bump `Microsoft.Extensions.Http` and `Microsoft.NET.Test.Sdk`, keeping the `net8.0` builds of `ConsoleMarkdownRenderer.Fakes` and `ConsoleMarkdownRenderer.Spectre.Tests` on the `net8.0`-compatible `Microsoft.Extensions.Http` version
