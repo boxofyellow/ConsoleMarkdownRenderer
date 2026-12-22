@@ -7,6 +7,7 @@
 - [#395](https://github.com/boxofyellow/ConsoleMarkdownRenderer/pull/395): Stop running CI twice for PR commits by limiting the CI `push` trigger to `main`, and run PR checks for PRs targeting any branch.
 
 ### :copilot: Agentic Workflows :copilot:
+- [#411](https://github.com/boxofyellow/ConsoleMarkdownRenderer/pull/411): Fix PR Subset Mirror's shell allowlist so the agent can `git fetch` the source PR head; the `git fetch origin:*` entry added in #409 never matched.
 - [#409](https://github.com/boxofyellow/ConsoleMarkdownRenderer/pull/409): Let PR Subset Mirror read changed-file lists from this repository without broadening GitHub App permissions, and stop without creating a partial mirror if the list is unavailable.
 - [#406](https://github.com/boxofyellow/ConsoleMarkdownRenderer/pull/406): Upgrade gh-aw from 0.92.0 to 1.4.8 and regenerate all four workflow locks. Preserve Copilot model selection, bump `actions/setup-node` to 7.2.0 and `actions/create-github-app-token` to 3.5.0, and document the additional GitHub App permissions required by the mirror workflows.
 - [#403](https://github.com/boxofyellow/ConsoleMarkdownRenderer/pull/403): Let `pr-code-style-mirror` and `pr-subset-mirror` create PRs that change workflow files by pushing with a GitHub App token (`allow-workflows`), report a clear `finalize_mirror_changelog` error when no mirror PR was created, and document the app setup in [`docs/agentic_workflow_github_app.md`](agentic_workflow_github_app.md)
