@@ -1,14 +1,19 @@
 {
   "entries": {
-    "github/gh-aw-actions/setup-cli@v0.92.0": {
-      "repo": "github/gh-aw-actions/setup-cli",
-      "version": "v0.92.0",
-      "sha": "458b269006dcf88e3b5496b6fbecabe4b9a0f954"
+    "actions/create-github-app-token@v3.5.0": {
+      "repo": "actions/create-github-app-token",
+      "version": "v3.5.0",
+      "sha": "acaece7d8da19e4b5d04e168913c70a76932682e"
     },
-    "github/gh-aw-actions/setup@v0.92.0": {
+    "github/gh-aw-actions/setup-cli@v1.4.8": {
+      "repo": "github/gh-aw-actions/setup-cli",
+      "version": "v1.4.8",
+      "sha": "77d9990c6365a3aec005be071518ac236abafce5"
+    },
+    "github/gh-aw-actions/setup@v1.4.8": {
       "repo": "github/gh-aw-actions/setup",
-      "version": "v0.92.0",
-      "sha": "458b269006dcf88e3b5496b6fbecabe4b9a0f954"
+      "version": "v1.4.8",
+      "sha": "77d9990c6365a3aec005be071518ac236abafce5"
     }
   },
   "containers": {

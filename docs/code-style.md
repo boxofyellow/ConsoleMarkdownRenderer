@@ -87,6 +87,9 @@ SHA so the intent stays reviewable, for example:
 uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
 ```
 
-When regenerating gh-aw workflow lock files, pass `--action-tag <40-char-sha>`
-to `gh aw compile` so the `github/gh-aw/actions/setup` reference is also
-SHA-pinned. After regeneration, verify no unpinned `uses:` entries remain.
+When regenerating gh-aw workflow lock files, use the gh-aw version pinned in
+`.github/workflows/copilot-setup-steps.yml` and run `gh aw compile` without
+`--action-tag`. The compiler uses `.github/aw/actions-lock.json` to pin
+`github/gh-aw-actions/setup` while keeping its version comment. When upgrading
+gh-aw, update the `setup` and `setup-cli` pins to the new release's commit SHA.
+After regeneration, verify no unpinned `uses:` entries remain.

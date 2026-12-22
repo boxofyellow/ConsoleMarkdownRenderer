@@ -1,6 +1,7 @@
 ---
 description: Mirror a source PR into a new draft PR that follows the repository code-style guide.
 intent: Preserve proposed changes while making them conform to repository contribution conventions.
+model-routing: false
 
 imports:
   - shared/mirror-changelog.md

@@ -1,4 +1,5 @@
 ---
+model-routing: false
 on:
   schedule:
     # Fuzzy-scattered monthly run on the 1st. workflow_dispatch is added
