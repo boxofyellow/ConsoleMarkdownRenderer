@@ -31,6 +31,11 @@ tools:
     toolsets: [context, repos, pull_requests]
 
 safe-outputs:
+  # GITHUB_TOKEN can never push changes under .github/workflows/, so PRs are
+  # created with a GitHub App token. See docs/agentic_workflow_github_app.md.
+  github-app:
+    client-id: ${{ vars.APP_ID }}
+    private-key: ${{ secrets.APP_PRIVATE_KEY }}
   create-pull-request:
     max: 1
     title-prefix: "[pr-code-style-mirror] "
@@ -40,6 +45,7 @@ safe-outputs:
     # Source PRs can change any repository file, including workflows.
     allowed-files: ["**"]
     protected-files: allowed
+    allow-workflows: true
 
 timeout-minutes: 30
 ---

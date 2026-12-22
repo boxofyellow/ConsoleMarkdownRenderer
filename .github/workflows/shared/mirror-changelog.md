@@ -19,6 +19,10 @@ safe-outputs:
             SOURCE_PR_NUMBER: ${{ inputs.source_pr }}
           with:
             script: |
+              if (!process.env.CREATED_PR_NUMBER) {
+                throw new Error("No mirror PR was created, so there is no changelog link to complete. " +
+                  "Check the safe_outputs job: PR creation may have fallen back to an issue.");
+              }
               const number = Number(process.env.CREATED_PR_NUMBER);
               const source = Number(process.env.SOURCE_PR_NUMBER);
               if (!Number.isSafeInteger(number) || number <= 0 ||
