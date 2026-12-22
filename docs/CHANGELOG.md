@@ -13,6 +13,7 @@
 - [#403](https://github.com/boxofyellow/ConsoleMarkdownRenderer/pull/403): Let `pr-code-style-mirror` and `pr-subset-mirror` create PRs that change workflow files by pushing with a GitHub App token (`allow-workflows`), report a clear `finalize_mirror_changelog` error when no mirror PR was created, and document the app setup in [`docs/agentic_workflow_github_app.md`](agentic_workflow_github_app.md)
 
 ### :writing_hand: Documentation :writing_hand:
+- [#414](https://github.com/boxofyellow/ConsoleMarkdownRenderer/pull/414): Scope the README Build Status and API Compat badges to the `main` branch.
 - [#388](https://github.com/boxofyellow/ConsoleMarkdownRenderer/pull/388): Update `docs/code-style.md` with recurring review feedback: keep existing tests, `DataRow`s, and list items intact when inserting new ones.
 
 ### :package: Dependencies :package:
