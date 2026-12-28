@@ -8,6 +8,7 @@ using Markdig.Extensions.Footers;
 using Markdig.Extensions.Footnotes;
 using Markdig.Extensions.Mathematics;
 using Markdig.Extensions.TaskLists;
+using Markdig.Extensions.Toml;
 using Markdig.Renderers;
 using Markdig.Syntax;
 using Markdig.Syntax.Inlines;
@@ -340,6 +341,16 @@ internal class ConsoleThematicBreakBlockRenderer : ConsoleObjectRendererBase<The
 {
     protected override void WriteImplementation(ConsoleRenderer renderer, ThematicBreakBlock obj)
         => renderer.AddThematicBreak();
+}
+
+[SpectreSourceFile]
+internal class ConsoleTomlFrontMatterBlockRenderer : ConsoleObjectRendererBase<TomlFrontMatterBlock>
+{
+    protected override void WriteImplementation(ConsoleRenderer renderer, TomlFrontMatterBlock obj)
+        => renderer
+            .NewFrame()
+            .AddFilledBlock(obj, renderer.Options.TomlFrontMatter, fence: "+++")
+            .CompleteFrame();
 }
 
 #endregion  Simple-One liner Renders

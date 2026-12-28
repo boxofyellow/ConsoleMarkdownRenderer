@@ -3,6 +3,23 @@
 ## Upcoming Changes
 
 ### :art: Renderers :art:
+- [#428](https://github.com/boxofyellow/ConsoleMarkdownRenderer/pull/428): Render document-leading TOML front matter as styled text, preserving the `+++` fences without applying the metadata.
+  - ```markdown
+    +++
+    title = "Example"
+    +++
+    ```
+  - Rendered
+    ```text
+    +++
+    title = "Example"
+    +++
+    ```
+  - Before
+    <img src="https://github.com/user-attachments/assets/5a52b131-75af-4085-9b87-12a5d4253d97" />
+  - After
+    <img src="https://github.com/user-attachments/assets/63fada40-98c9-4732-9d58-c3dd422a58fe" />
+
 - [#427](https://github.com/boxofyellow/ConsoleMarkdownRenderer/pull/427): Add `UseGfmPipeTables` to opt into strict GitHub Flavored Markdown pipe-table parsing without changing the default.
   - ```markdown
     | Expression | Result |

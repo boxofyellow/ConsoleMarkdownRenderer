@@ -84,6 +84,7 @@ public sealed class SpectreDisplayOptions
     public Style UnknownDelimiterChar { get; set; } = new(decoration: Decoration.Dim);
     public Style UnknownDelimiterContent { get; set; } = new(decoration: Decoration.Invert);
 
+    public Style TomlFrontMatter { get; set; } = new(decoration: Decoration.Italic | Decoration.Dim);
     public Style YamlFrontMatter { get; set; } = new(decoration: Decoration.Italic | Decoration.Dim);
 
     // When set to true wrap Headers with '#'s 
@@ -156,6 +157,7 @@ public sealed class SpectreDisplayOptions
         UnknownDelimiterContent = this.UnknownDelimiterContent,
         UseTerminalHyperlinks = this.UseTerminalHyperlinks,
         WrapHeader = this.WrapHeader,
+        TomlFrontMatter = this.TomlFrontMatter,
         YamlFrontMatter = this.YamlFrontMatter,
     };
 
@@ -226,6 +228,7 @@ public sealed class SpectreDisplayOptions
             && ThematicBreak.Equals(other.ThematicBreak)
             && UnknownDelimiterChar.Equals(other.UnknownDelimiterChar)
             && UnknownDelimiterContent.Equals(other.UnknownDelimiterContent)
+            && TomlFrontMatter.Equals(other.TomlFrontMatter)
             && UseTerminalHyperlinks == other.UseTerminalHyperlinks
             && WrapHeader == other.WrapHeader
             && YamlFrontMatter.Equals(other.YamlFrontMatter);   
@@ -299,6 +302,7 @@ public sealed class SpectreDisplayOptions
         hash.Add(UnknownDelimiterContent);
         hash.Add(UseTerminalHyperlinks);
         hash.Add(WrapHeader);
+        hash.Add(TomlFrontMatter);
         hash.Add(YamlFrontMatter);
         return hash.ToHashCode();
     }
@@ -424,6 +428,7 @@ public sealed class SpectreDisplayOptions
             UnknownDelimiterContent = Style.Plain,
             UseTerminalHyperlinks = false,
             WrapHeader = false,
+            TomlFrontMatter = Style.Plain,
             YamlFrontMatter = Style.Plain,
         };
     }
@@ -580,6 +585,7 @@ public sealed class SpectreDisplayOptions
             [nameof(UnknownDelimiterContent)] = (options, jsonOptions, element) => options.UnknownDelimiterContent = element.Deserialize<Style>(jsonOptions),
             [nameof(UseTerminalHyperlinks)] = (options, jsonOptions, element) => options.UseTerminalHyperlinks = element.GetBoolean(),
             [nameof(WrapHeader)] = (options, jsonOptions, element) => options.WrapHeader = element.GetBoolean(),
+            [nameof(TomlFrontMatter)] = (options, jsonOptions, element) => options.TomlFrontMatter = element.Deserialize<Style>(jsonOptions),
             [nameof(YamlFrontMatter)] = (options, jsonOptions, element) => options.YamlFrontMatter = element.Deserialize<Style>(jsonOptions), 
         };
 
@@ -647,6 +653,7 @@ public sealed class SpectreDisplayOptions
             (options, writer, jsonOptions) => JsonWriteHelpers.WriteProperty(writer, jsonOptions, nameof(UnknownDelimiterContent), options.UnknownDelimiterContent),
             (options, writer, jsonOptions) => JsonWriteHelpers.WriteProperty(writer, jsonOptions, nameof(UseTerminalHyperlinks), options.UseTerminalHyperlinks),
             (options, writer, jsonOptions) => JsonWriteHelpers.WriteProperty(writer, jsonOptions, nameof(WrapHeader), options.WrapHeader),
+            (options, writer, jsonOptions) => JsonWriteHelpers.WriteProperty(writer, jsonOptions, nameof(TomlFrontMatter), options.TomlFrontMatter),
             (options, writer, jsonOptions) => JsonWriteHelpers.WriteProperty(writer, jsonOptions, nameof(YamlFrontMatter), options.YamlFrontMatter),
         ];
 }
