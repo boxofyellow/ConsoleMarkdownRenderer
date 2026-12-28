@@ -24,7 +24,9 @@
 | [Microsoft.NET.Test.Sdk](https://www.nuget.org/packages/Microsoft.NET.Test.Sdk) | `18.12.0` | `18.13.0` | [Diff](https://github.com/microsoft/vstest/compare/v18.12.0...v18.13.0) |
 | [github/codeql-action/init](https://github.com/github/codeql-action) | `v4.39.4` | `v4.39.7` | [Diff](https://github.com/github/codeql-action/compare/v4.39.4...v4.39.7) |
 | [github/codeql-action/analyze](https://github.com/github/codeql-action) | `v4.39.4` | `v4.39.7` | [Diff](https://github.com/github/codeql-action/compare/v4.39.4...v4.39.7) |
+| [Markdig](https://www.nuget.org/packages/Markdig) | `1.6.0` | `1.8.0` | [Diff](https://github.com/xoofx/markdig/compare/1.6.0...1.8.0) |
 
+- [#aw_mirror](https://github.com/boxofyellow/ConsoleMarkdownRenderer/pull/#aw_mirror): Bump Markdig from 1.6.0 to 1.8.0 in both library projects.
 - [#413](https://github.com/boxofyellow/ConsoleMarkdownRenderer/pull/413): Bump `github/codeql-action/init` and `github/codeql-action/analyze` from 4.39.5 to 4.39.7.
 - [#405](https://github.com/boxofyellow/ConsoleMarkdownRenderer/pull/405): Bump `github/codeql-action/init` and `github/codeql-action/analyze` from 4.39.4 to 4.39.5
 - [#398](https://github.com/boxofyellow/ConsoleMarkdownRenderer/pull/398): Pin `Microsoft.Extensions.Http` to 11.0.1 in `ConsoleMarkdownRenderer.Example`, `ConsoleMarkdownRenderer.ExampleTests`, `ConsoleMarkdownRenderer.Fakes.Tests`, and `ConsoleMarkdownRenderer.Tests`, keeping their `net8.0` builds on the `net8.0`-compatible version
