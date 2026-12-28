@@ -18,8 +18,8 @@ network:
     - xoofx.github.io
     - www.nuget.org
 tools:
-  # MCP wrappers run through the shell; allow only the read-only GitHub
-  # wrapper and capped safe outputs, not arbitrary shell commands.
+  # Add only the read-only GitHub wrapper and capped safe outputs to the
+  # default shell tools.
   bash: ["github:*", "safeoutputs:*"]
   cli-proxy: true
   github:
@@ -122,9 +122,12 @@ gap that is not already tracked.
 ## What to do
 
 Use the mounted MCP CLI wrappers through the shell: `github <tool> ...` for
-GitHub reads and `safeoutputs <tool> '<JSON payload>'` for safe outputs.
-These are shell commands, not native tool names. Do not use `gh`, `curl`,
-direct bridge scripts, or credential inspection as fallbacks.
+remote reads and `safeoutputs <tool> '<JSON payload>'` for safe outputs.
+Read wrapper results directly; do not pipe them to `jq`, which is not
+allowlisted. On runs from `main`, use the runner's existing checkout for
+read-only inspection of this repository's source at the run revision. On
+other refs, use the GitHub wrapper to inspect `main` instead. Do not use
+`gh`, `curl`, direct bridge scripts, or credential inspection as fallbacks.
 
 Every successful run must emit `create_issue` or `noop`, not just a final text
 response. If required data cannot be read (including the issue cap or complete
@@ -142,21 +145,27 @@ use `noop` to conceal an incomplete investigation.
    `safeoutputs noop '{"message":"7 or more open dependency-feature-scout issues already exist — skipping this run."}'`
    and stop. The bot must **never** close any existing issue.
 
-1. **Read the project's current dependency versions** by fetching
+1. **Read the project's current dependency versions** from
    `ConsoleMarkdownRenderer.Spectre/ConsoleMarkdownRenderer.Spectre.csproj`
-   from the repo (use the GitHub `repos`
-   toolset on `boxofyellow/ConsoleMarkdownRenderer`, ref `main`). Note the
-   exact `Markdig` and `Spectre.Console` versions referenced.
+   in the source snapshot described above. Note the exact `Markdig` and
+   `Spectre.Console` versions referenced.
 
 2. **Survey what the repo currently uses** from each library. Read the
    relevant source under `ConsoleMarkdownRenderer.Spectre/` — especially:
    - `MarkdownRenderer.cs` (pipeline configuration and extension methods
      called on `MarkdownPipelineBuilder`)
-   - Everything under `ObjectRenderers/` (which Markdig
+   - Relevant files under `ObjectRenderers/` (which Markdig
      `MarkdownObject` types we render and how)
-   - Everything under `Styling/` and `SpectreDisplayOptions.cs`
-     (which Spectre.Console primitives, widgets, decorations, and colors we
-     surface)
+   - Relevant files under `Styling/` and the public declarations in
+     `SpectreDisplayOptions.cs` (which Spectre.Console primitives, widgets,
+     decorations, and colors we surface)
+
+   For large checked-out files, use targeted `grep -nE` searches and bounded
+   `head`/`tail` excerpts, not full-file reads. For example, start with
+   `grep -nE '^    public ' ConsoleMarkdownRenderer.Spectre/SpectreDisplayOptions.cs | head -n 80`.
+   The survey does not require the entire options file. If you cannot verify
+   whether a specific candidate is already supported, skip that candidate;
+   still report missing data if the survey itself cannot be completed.
 
    Build a mental model of which Markdig syntax extensions are wired into the
    pipeline and which Markdig AST node types have a corresponding
