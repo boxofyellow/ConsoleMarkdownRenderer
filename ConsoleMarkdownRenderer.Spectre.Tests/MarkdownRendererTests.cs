@@ -259,10 +259,11 @@ public class MarkdownRendererTests : ConsoleTestBase
     [TestMethod]
     [DataRow("mathBlock")]
     [DataRow("htmlBlock")]
+    [DataRow("tomlFrontMatter")]
     [DataRow("yamlFrontMatter")]
     public void RendererTests_BlockBackgroundSpansFullWidth(string name)
     {
-        // The math, html and yaml front matter blocks share the code block's full-width
+        // Math, HTML, and front matter blocks share the code block's full-width
         // background fill: every styled row must be padded to the same width so the block's
         // background color forms a solid rectangle instead of a jagged, text-only run.
         var options = new SpectreDisplayOptions();
@@ -270,6 +271,7 @@ public class MarkdownRendererTests : ConsoleTestBase
         {
             "mathBlock"       => options.MathBlock,
             "htmlBlock"       => options.HtmlBlock,
+            "tomlFrontMatter" => options.TomlFrontMatter,
             "yamlFrontMatter" => options.YamlFrontMatter,
             _                 => throw new ArgumentOutOfRangeException(nameof(name)),
         };
@@ -1087,6 +1089,23 @@ public class MarkdownRendererTests : ConsoleTestBase
             "title: Example",
             new Style(decoration: Decoration.Italic | Decoration.Dim),
             useCrazy);
+
+    [Timeout(TestTimeouts.Render)]
+    [TestMethod]
+    [DataRow(false)]
+    [DataRow(true)]
+    public void RendererTests_TomlFrontMatterShownTest(bool useCrazy)
+    {
+        var options = useCrazy ? TestUtilities.Crazy : new SpectreDisplayOptions();
+        options.YamlFrontMatter = Style.Plain;
+
+        AssertMarkdownYieldsFormat(
+            "tomlFrontMatter",
+            "\"Example\"",
+            new Style(decoration: Decoration.Italic | Decoration.Dim),
+            useCrazy,
+            options);
+    }
 
     private void AssertMarkdownYieldsFormat(string name, string text, Style style, bool useCrazy, SpectreDisplayOptions? options = null, string? markdown = null)
     {

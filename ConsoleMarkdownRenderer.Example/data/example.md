@@ -224,6 +224,12 @@ alert blockquotes. Each kind label is rendered in its own configurable style.
 > [!CAUTION]
 > Advises about risks or _negative_ outcomes of certain actions.
 
+## TOML front matter
+
+Open the [TOML front matter example](sub/toml-front-matter.md) to see a document
+that starts with `+++` fences. The metadata is displayed as text, not applied as
+renderer settings. Use `DisplayOptions.TomlFrontMatter` to change the block's style.
+
 ### TODOs
 
 - [x] Code Blocks

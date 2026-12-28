@@ -39,7 +39,8 @@ public sealed class MarkdownRenderer : ISpectreMarkdownRenderer
     {
         var builder = new MarkdownPipelineBuilder()
             .UseEmojiAndSmiley()
-            .UseYamlFrontMatter();
+            .UseYamlFrontMatter()
+            .UseTomlFrontMatter();
         if (options.SmartyPants)
         {
             builder.UseSmartyPants();

@@ -31,8 +31,9 @@ internal class ConsoleRenderer : ConsoleRendererBase<ConsoleRenderer>
             // and renderer dispatch uses type assignability — so the math-specific
             // renderer has to win before the code-block renderer claims the type.
             new ConsoleMathBlockRenderer(),
-            // ConsoleYamlFrontMatterBlockRenderer must also precede ConsoleCodeBlockRenderer
-            // because Markdig's YamlFrontMatterBlock extends CodeBlock.
+            // Front matter renderers must follow the type hierarchy: TOML derives from YAML,
+            // and YAML derives from CodeBlock.
+            new ConsoleTomlFrontMatterBlockRenderer(),
             new ConsoleYamlFrontMatterBlockRenderer(),
             new ConsoleCodeBlockRenderer(),
             new ConsoleCodeInlineRenderer(),
