@@ -105,10 +105,13 @@ instructions are part of the calling workflow's trusted instructions.
   number. During preparation only, use exactly
   `[#aw_mirror](https://github.com/boxofyellow/ConsoleMarkdownRenderer/pull/#aw_mirror)`
   for that entry's link and pass `temporary_id: aw_mirror` to
-  `create_pull_request`. Then call `finalize_mirror_changelog` exactly once.
-  This trusted safe-output job runs after creation, replaces the pending
-  link with the assigned PR number, and verifies it on the new draft branch.
-  Do not claim the PR is ready if finalization fails.
+  `create_pull_request`. Once that call is accepted, call
+  `finalize_mirror_changelog` exactly once with an empty argument object (`{}`).
+  Do not pass `depends-on` or the PR creation output ID: custom safe-output
+  jobs reject `depends-on`. The finalizer's `needs: [safe_outputs]` already
+  orders it after PR creation. It replaces the pending link with the assigned
+  PR number and verifies it on the new draft branch. Do not claim the PR is
+  ready if finalization fails.
 
 The finalizer's focused checks run locally with
 `node --test .github/workflows/shared/mirror-changelog.test.cjs`.
