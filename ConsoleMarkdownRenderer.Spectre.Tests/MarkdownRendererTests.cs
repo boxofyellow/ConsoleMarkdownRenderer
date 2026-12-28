@@ -507,6 +507,39 @@ public class MarkdownRendererTests : ConsoleTestBase
 
     [Timeout(TestTimeouts.Render)]
     [TestMethod]
+    [DataRow(false, 3)]
+    [DataRow(true,  2)]
+    public void RendererTests_PipeTableColumnCount_RespectsGfmOption(bool useGfmPipeTables, int expectedColumns)
+    {
+        const string markdown = "| a | b |\n| - | - |\n| 1 | 2 | 3 |\n";
+
+        var renderer = new MarkdownRenderer();
+        var options = useGfmPipeTables ? new SpectreDisplayOptions { UseGfmPipeTables = true } : null;
+        var outer = (Table?)renderer.Render(markdown, options).Root;
+        Assert.IsNotNull(outer);
+        var cell = outer.Rows.Single().Single();
+        Assert.IsInstanceOfType<Table>(cell);
+        var inner = (Table)cell;
+        Assert.AreEqual(expectedColumns, inner.Columns.Count);
+    }
+
+    [Timeout(TestTimeouts.Render)]
+    [TestMethod]
+    [DataRow(false, 1)]
+    [DataRow(true,  0)]
+    public void RendererTests_MismatchedPipeTableHeader_RespectsGfmOption(bool useGfmPipeTables, int expectedTables)
+    {
+        const string markdown = "| a | b |\n| - | - | - |\n| 1 | 2 |\n";
+
+        var renderer = new MarkdownRenderer();
+        var options = new SpectreDisplayOptions { UseGfmPipeTables = useGfmPipeTables };
+        var outer = (Table?)renderer.Render(markdown, options).Root;
+        Assert.IsNotNull(outer);
+        Assert.HasCount(expectedTables, outer.Rows.SelectMany(row => row).OfType<Table>());
+    }
+
+    [Timeout(TestTimeouts.Render)]
+    [TestMethod]
     public void RendererTests_TableBorder_MapsToSpectreNamedBorder()
     {
         const string markdown = "| a | b |\n| - | - |\n| 1 | 2 |\n";

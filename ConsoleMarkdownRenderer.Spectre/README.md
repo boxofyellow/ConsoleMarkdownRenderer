@@ -51,6 +51,8 @@ foreach (var link in result.Links)
 | `LinkItem` | A hyperlink found during rendering: `Url`, `Content`, `IsImage`. |
 | `UnknownEmphasisDelimiter` | An emphasis delimiter that fell into the catch-all rendering branch. |
 
+Set `SpectreDisplayOptions.UseGfmPipeTables` to `true` to use GitHub Flavored Markdown pipe-table rules. The default (`false`) preserves permissive parsing.
+
 > [!Note]
 > The types within the Support namespace are not intended for public consumption. They are used internally to implement the rendering logic and may change without notice.
 > If you find yourself needing to use them, please open an issue and we can discuss whether they should be promoted to public API.
