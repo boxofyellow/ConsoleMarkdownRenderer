@@ -16,9 +16,9 @@
     +++
     ```
   - Before
-    <img alt="TOML front matter before" src="{{ ** Placeholder for before ** }}" />
+    <img src="https://github.com/user-attachments/assets/5a52b131-75af-4085-9b87-12a5d4253d97" />
   - After
-    <img alt="TOML front matter after" src="{{ ** Placeholder for after ** }}" />
+    <img src="https://github.com/user-attachments/assets/63fada40-98c9-4732-9d58-c3dd422a58fe" />
 
 - [#427](https://github.com/boxofyellow/ConsoleMarkdownRenderer/pull/427): Add `UseGfmPipeTables` to opt into strict GitHub Flavored Markdown pipe-table parsing without changing the default.
   - ```markdown
