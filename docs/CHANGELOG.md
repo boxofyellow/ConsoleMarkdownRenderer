@@ -2,6 +2,24 @@
 
 ## Upcoming Changes
 
+### :art: Renderers :art:
+- [#427](https://github.com/boxofyellow/ConsoleMarkdownRenderer/pull/427): Add `UseGfmPipeTables` to opt into strict GitHub Flavored Markdown pipe-table parsing without changing the default.
+  - ```markdown
+    | Expression | Result |
+    | --- | --- |
+    | `a \| b` | Example | Extra cell |
+    ```
+  - Rendered
+
+    | Expression | Result |
+    | --- | --- |
+    | `a \| b` | Example | Extra cell |
+
+  - Before
+    <img alt="Permissive pipe-table rendering" src="{{ ** Placeholder for before ** }}" />
+  - After
+    <img alt="Strict GFM pipe-table rendering" src="{{ ** Placeholder for after ** }}" />
+
 ### :wrench: Internal Improvements :wrench:
 - [#396](https://github.com/boxofyellow/ConsoleMarkdownRenderer/pull/396): Hide the `net8.0`-only dependency versions from Dependabot, treat MSBuild warnings (such as "doesn't support net8.0") as errors, and document the approach in [`docs/net8_dependency_versions.md`](net8_dependency_versions.md)
 - [#395](https://github.com/boxofyellow/ConsoleMarkdownRenderer/pull/395): Stop running CI twice for PR commits by limiting the CI `push` trigger to `main`, and run PR checks for PRs targeting any branch.
