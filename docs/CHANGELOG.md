@@ -7,6 +7,7 @@
 - [#395](https://github.com/boxofyellow/ConsoleMarkdownRenderer/pull/395): Stop running CI twice for PR commits by limiting the CI `push` trigger to `main`, and run PR checks for PRs targeting any branch.
 
 ### :copilot: Agentic Workflows :copilot:
+- Fix Dependency Feature Scout's upstream survey by reading pinned Markdig and Spectre.Console sources through the available GitHub wrapper instead of requiring `web-fetch`.
 - [#418](https://github.com/boxofyellow/ConsoleMarkdownRenderer/pull/418): Tell both PR mirror agents to call the changelog finalizer with no arguments so the unsupported `depends-on` field does not prevent completion.
 - [#411](https://github.com/boxofyellow/ConsoleMarkdownRenderer/pull/411): Fix PR Subset Mirror's shell allowlist so the agent can `git fetch` the source PR head; the `git fetch origin:*` entry added in #409 never matched.
 - [#409](https://github.com/boxofyellow/ConsoleMarkdownRenderer/pull/409): Let PR Subset Mirror read changed-file lists from this repository without broadening GitHub App permissions, and stop without creating a partial mirror if the list is unavailable.
