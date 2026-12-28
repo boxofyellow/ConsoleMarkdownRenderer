@@ -68,6 +68,7 @@ public sealed class DisplayOptions
     public TextTableBorder TableBorder { get; set; } = c_defaultSpectreOptions.TableBorder.ToTextTableBorder();
     public TextStyle TableBorderStyle { get; set; } = c_defaultSpectreOptions.TableBorderStyle.ToTextStyle(preferNullColors: true);
     public bool TableExpand { get; set; } = c_defaultSpectreOptions.TableExpand;
+    public bool UseGfmPipeTables { get; set; } = c_defaultSpectreOptions.UseGfmPipeTables;
     public TextStyle Subscript { get; set; } = c_defaultSpectreOptions.Subscript.ToTextStyle(preferNullColors: true);
     public TextStyle Superscript { get; set; } = c_defaultSpectreOptions.Superscript.ToTextStyle(preferNullColors: true);
     public TextStyle UnknownDelimiterChar { get; set; } = c_defaultSpectreOptions.UnknownDelimiterChar.ToTextStyle(preferNullColors: true);
@@ -135,6 +136,7 @@ public sealed class DisplayOptions
         TableBorder = this.TableBorder,
         TableBorderStyle = this.TableBorderStyle,
         TableExpand = this.TableExpand,
+        UseGfmPipeTables = this.UseGfmPipeTables,
         ThematicBreak = this.ThematicBreak,
         UnknownDelimiterChar = this.UnknownDelimiterChar,
         UnknownDelimiterContent = this.UnknownDelimiterContent,
@@ -352,6 +354,7 @@ public sealed class DisplayOptions
             && TableBorder == other.TableBorder
             && TableBorderStyle.Equals(other.TableBorderStyle)
             && TableExpand == other.TableExpand
+            && UseGfmPipeTables == other.UseGfmPipeTables
             && ThematicBreak.Equals(other.ThematicBreak)
             && UnknownDelimiterChar.Equals(other.UnknownDelimiterChar)
             && UnknownDelimiterContent.Equals(other.UnknownDelimiterContent)
@@ -422,6 +425,7 @@ public sealed class DisplayOptions
         hash.Add(TableBorder);
         hash.Add(TableBorderStyle);
         hash.Add(TableExpand);
+        hash.Add(UseGfmPipeTables);
         hash.Add(ThematicBreak);
         hash.Add(UnknownDelimiterChar);
         hash.Add(UnknownDelimiterContent);
@@ -492,6 +496,7 @@ public sealed class DisplayOptions
             [nameof(TableBorder)] = (options, jsonOptions, element) => options.TableBorder = element.Deserialize<TextTableBorder>(jsonOptions),
             [nameof(TableBorderStyle)] = (options, jsonOptions, element) => options.TableBorderStyle = element.Deserialize<TextStyle>(jsonOptions).AssertDeserializationIsNotNull(nameof(TableBorderStyle)),
             [nameof(TableExpand)] = (options, jsonOptions, element) => options.TableExpand = element.GetBoolean(),
+            [nameof(UseGfmPipeTables)] = (options, jsonOptions, element) => options.UseGfmPipeTables = element.GetBoolean(),
             [nameof(ThematicBreak)] = (options, jsonOptions, element) => options.ThematicBreak = element.Deserialize<TextStyle>(jsonOptions).AssertDeserializationIsNotNull(nameof(ThematicBreak)),
             [nameof(UnknownDelimiterChar)] = (options, jsonOptions, element) => options.UnknownDelimiterChar = element.Deserialize<TextStyle>(jsonOptions).AssertDeserializationIsNotNull(nameof(UnknownDelimiterChar)),
             [nameof(UnknownDelimiterContent)] = (options, jsonOptions, element) => options.UnknownDelimiterContent = element.Deserialize<TextStyle>(jsonOptions).AssertDeserializationIsNotNull(nameof(UnknownDelimiterContent)),
@@ -558,6 +563,7 @@ public sealed class DisplayOptions
             (options, writer, jsonOptions) => JsonWriteHelpers.WriteProperty(writer, jsonOptions, nameof(TableBorder), options.TableBorder),
             (options, writer, jsonOptions) => JsonWriteHelpers.WriteProperty(writer, jsonOptions, nameof(TableBorderStyle), options.TableBorderStyle),
             (options, writer, jsonOptions) => JsonWriteHelpers.WriteProperty(writer, jsonOptions, nameof(TableExpand), options.TableExpand),
+            (options, writer, jsonOptions) => JsonWriteHelpers.WriteProperty(writer, jsonOptions, nameof(UseGfmPipeTables), options.UseGfmPipeTables),
             (options, writer, jsonOptions) => JsonWriteHelpers.WriteProperty(writer, jsonOptions, nameof(ThematicBreak), options.ThematicBreak),
             (options, writer, jsonOptions) => JsonWriteHelpers.WriteProperty(writer, jsonOptions, nameof(UnknownDelimiterChar), options.UnknownDelimiterChar),
             (options, writer, jsonOptions) => JsonWriteHelpers.WriteProperty(writer, jsonOptions, nameof(UnknownDelimiterContent), options.UnknownDelimiterContent),
@@ -624,6 +630,7 @@ public sealed class DisplayOptions
         TableBorder = this.TableBorder.ToSpectreTableBorder(),
         TableBorderStyle = this.TableBorderStyle.ToSpectreStyle(),
         TableExpand = this.TableExpand,
+        UseGfmPipeTables = this.UseGfmPipeTables,
         ThematicBreak = this.ThematicBreak.ToSpectreStyle(),
         UnknownDelimiterChar = this.UnknownDelimiterChar.ToSpectreStyle(),
         UnknownDelimiterContent = this.UnknownDelimiterContent.ToSpectreStyle(),
@@ -690,6 +697,7 @@ public sealed class DisplayOptions
         TableBorder = spectreOptions.TableBorder.ToTextTableBorder(),
         TableBorderStyle = spectreOptions.TableBorderStyle.ToTextStyle(preferNullColors),
         TableExpand = spectreOptions.TableExpand,
+        UseGfmPipeTables = spectreOptions.UseGfmPipeTables,
         ThematicBreak = spectreOptions.ThematicBreak.ToTextStyle(preferNullColors),
         UnknownDelimiterChar = spectreOptions.UnknownDelimiterChar.ToTextStyle(preferNullColors),
         UnknownDelimiterContent = spectreOptions.UnknownDelimiterContent.ToTextStyle(preferNullColors),

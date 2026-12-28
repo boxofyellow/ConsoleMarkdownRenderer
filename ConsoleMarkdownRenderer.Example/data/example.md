@@ -47,6 +47,13 @@ This is an example markdown file that demos different supported features
 | (1,1) | (1,2) | 3 |
 | (one,2 )| (1,two) | three |
 
+With `UseGfmPipeTables` enabled in the display options, the escaped pipe below
+renders as `|` inside the code span, and the extra cell is dropped.
+
+| Expression | Result |
+| --- | --- |
+| `a \| b` | Example | Extra cell |
+
 ## Code Blocks
 
 ```csharp

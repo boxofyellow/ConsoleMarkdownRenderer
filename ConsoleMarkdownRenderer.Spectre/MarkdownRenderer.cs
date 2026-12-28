@@ -2,6 +2,7 @@ using System.Runtime.CompilerServices;
 using BoxOfYellow.ConsoleMarkdownRenderer.Spectre.ObjectRenderers;
 using BoxOfYellow.ConsoleMarkdownRenderer.Spectre.Support;
 using Markdig;
+using Markdig.Extensions.Tables;
 
 [assembly: InternalsVisibleTo("ConsoleMarkdownRenderer.Spectre.Tests")]
 [assembly: InternalsVisibleTo("ConsoleMarkdownRenderer.Tests")]
@@ -45,6 +46,11 @@ public sealed class MarkdownRenderer : ISpectreMarkdownRenderer
         }
 
         // All Calls that **_ADD_** extensions should come before adding advanced
+        if (options.UseGfmPipeTables)
+        {
+            builder.UsePipeTables(new PipeTableOptions { UseGfmRules = true });
+        }
+
         builder.UseAdvancedExtensions()
         // All Calls that **_MODIFY_** extensions should come after adding advanced
                 .UseAlertBlocks(allowNestedAlerts: true)
