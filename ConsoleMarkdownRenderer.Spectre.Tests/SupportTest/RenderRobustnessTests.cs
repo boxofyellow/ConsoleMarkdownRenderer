@@ -15,17 +15,21 @@ public class RenderRobustnessTests : ConsoleTestBase
     public void RenderRobustness_PassesForKnownGoodInput(int width, string markdown, string caseLabel)
         => this.AssertRendersRobustly(markdown, options: null, width, caseLabel);
 
-#if NET10_0_OR_GREATER
-    // The pinned Spectre.Console 0.57.2 still hangs on net8.0 (#316).
+    // The two list mutations in #316 and #315 leave one cell for text at the narrow width.
+    private const string EmojiList = "- Hello :smile: world :-)\n  \n";
+    private const string CjkList = "- 私は**「重要」**だと思う\n  \n  中文**“加粗”**文字\n  \n";
+
     [Timeout(TestTimeouts.Render)]
     [TestMethod]
-    public void RenderRobustness_PassesForEmojiInNarrowListItem()
-        => this.AssertRendersRobustly(
-            "- Hello :smile: world :-)\n  \n",
-            options: null,
-            RenderRobustness.NarrowWidth,
-            caseLabel: nameof(RenderRobustness_PassesForEmojiInNarrowListItem));
-#endif
+    [DataRow(RenderRobustness.NarrowWidth, EmojiList, "…")]
+    [DataRow(RenderRobustness.WideWidth,   EmojiList, "😄")]
+    [DataRow(RenderRobustness.NarrowWidth, CjkList,   "…")]
+    [DataRow(RenderRobustness.WideWidth,   CjkList,   "中")]
+    public void RenderRobustness_PassesForWideGlyphsInListItems(int width, string markdown, string expected)
+    {
+        this.AssertRendersRobustly(markdown, options: null, width, nameof(RenderRobustness_PassesForWideGlyphsInListItems));
+        Assert.Contains(expected, ConsoleUnderTest.Output);
+    }
 
     // Regression coverage for #300: an unclosed, empty fenced code block used to throw a
     // NullReferenceException while rendering. Exercise both shared widths so a future regression

@@ -177,7 +177,13 @@ internal abstract partial class ConsoleRendererBase : RendererBase
             EndHtmlInlineStyleImplementation();
         }
 
-        Peek(m_frames).AddRow(new Markup(m_inlineContent.ToString(), CurrentStyle));
+        var text = m_inlineContent.ToString();
+#if NET8_0
+        IRenderable inline = m_lists.Count > 0 ? new ListItemMarkup(text, CurrentStyle) : new Markup(text, CurrentStyle);
+#else
+        IRenderable inline = new Markup(text, CurrentStyle);
+#endif
+        Peek(m_frames).AddRow(inline);
         m_inlineContent.Clear();
         m_inlineOwner = null;
     }

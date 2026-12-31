@@ -25,6 +25,24 @@ public class MarkdownRendererTests : ConsoleTestBase
 
     [Timeout(TestTimeouts.Render)]
     [TestMethod]
+    [DataRow(10, "…")]
+    [DataRow(11, "中")]
+    public void RendererTests_NarrowListPreservesEmphasisAndSurroundingText(int width, string expected)
+    {
+        var root = new MarkdownRenderer().Render("- A **中** Z").Root;
+        Assert.IsNotNull(root);
+        var options = new RenderOptions(ConsoleUnderTest.Profile.Capabilities, new Size(width, 24));
+        var segments = root.Render(options, width).ToList();
+
+        var bold = segments.FirstOrDefault(s => s.Text == expected);
+        Assert.IsNotNull(bold);
+        Assert.IsTrue(bold.Style.Decoration.HasFlag(Decoration.Bold));
+        Assert.IsTrue(segments.Any(s => s.Text == "A"));
+        Assert.IsTrue(segments.Any(s => s.Text == "Z"));
+    }
+
+    [Timeout(TestTimeouts.Render)]
+    [TestMethod]
     [DataRow(false)]
     [DataRow(true)]
     public void RendererTests_CitationTest(bool useCrazy)

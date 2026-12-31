@@ -98,7 +98,7 @@ public class CorpusMutationSuiteTests : ConsoleTestBase
             injection.Name,
             markdown.Insert(insertionIndex, injection.Text));
 
-        var nesting = fixtureIndex == 0
+        var nesting = fixtureIndex == 0 || fixture.Name is "emojiDisabled" or "cjkFriendlyEmphasis"
             ? ("ListItem", WrapInListItem(lines))
             : ((fixtureIndex - 1) % 3) switch
         {
