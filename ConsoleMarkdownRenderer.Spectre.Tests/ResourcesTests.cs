@@ -100,10 +100,10 @@ public class ResourcesTests : ConsoleTestBase
         var assembly = GetType().Assembly;
         var fileName = Path.ChangeExtension(name, extension);
         var path = Path.Combine(c_resources, fileName);
-#if NET10_0_OR_GREATER
+#if NET8_0
         if (extension == "txt")
         {
-            var frameworkPath = Path.Combine(c_resources, "net10.0", fileName);
+            var frameworkPath = Path.Combine(c_resources, "net8.0", fileName);
             if (assembly.GetManifestResourceInfo(frameworkPath) is not null)
             {
                 path = frameworkPath;
