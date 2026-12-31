@@ -53,6 +53,7 @@
     <img alt="Two-column pipe table showing a | b, with the extra cell dropped" src="https://github.com/user-attachments/assets/568c7c27-96b0-4395-9ac0-336c531bea9f" />
 
 ### :wrench: Internal Improvements :wrench:
+- [#TBD](https://github.com/boxofyellow/ConsoleMarkdownRenderer/pull/TBD): Replace the property-based Markdown suite's 2,400 fixed seeds with a run seed (random on `net10.0` unless `CONSOLE_MARKDOWN_RENDERER_PROPERTY_TEST_SEED` is set) that is reported with every case so failures can be replayed, and run the scheduled workflow on `net10.0` only.
 - [#396](https://github.com/boxofyellow/ConsoleMarkdownRenderer/pull/396): Hide the `net8.0`-only dependency versions from Dependabot, treat MSBuild warnings (such as "doesn't support net8.0") as errors, and document the approach in [`docs/net8_dependency_versions.md`](net8_dependency_versions.md)
 - [#395](https://github.com/boxofyellow/ConsoleMarkdownRenderer/pull/395): Stop running CI twice for PR commits by limiting the CI `push` trigger to `main`, and run PR checks for PRs targeting any branch.
 
