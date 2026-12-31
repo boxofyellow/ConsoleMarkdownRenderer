@@ -12,6 +12,8 @@ namespace BoxOfYellow.ConsoleMarkdownRenderer.Tests;
 [TestClass]
 public class DisplayTests : ConsoleTestBase
 {
+    // Spectre.Console.Testing 0.57.2 otherwise sends '(' as the arrow key's character.
+    private static readonly ConsoleKeyInfo s_downArrow = new('\0', ConsoleKey.DownArrow, shift: false, alt: false, control: false);
     private readonly MarkdownDisplayer? _displayer = CreateInteractiveDisplayer();
 
     [TestCleanup]
@@ -83,7 +85,7 @@ public class DisplayTests : ConsoleTestBase
     public async Task DisplayTests_CanFollowingLinksAsync()
     {
         // This is going to prompt, down to select the link.
-        ConsoleUnderTest.Input.PushKey(ConsoleKey.DownArrow);
+        ConsoleUnderTest.Input.PushKey(s_downArrow);
         ConsoleUnderTest.Input.PushKey(ConsoleKey.Enter);
         // then enter to exit
         ConsoleUnderTest.Input.PushKey(ConsoleKey.Enter);
@@ -99,7 +101,7 @@ public class DisplayTests : ConsoleTestBase
             (Type to search)   Done
             > [](sub/sub.md)
 
-            (                -[](../start.md)
+            (Type to search) -[](../start.md)
 
             > Done
               Back
@@ -115,10 +117,10 @@ public class DisplayTests : ConsoleTestBase
     public async Task DisplayTests_BackWorksAsync()
     {
         // This is going to prompt, down to select the link.
-        ConsoleUnderTest.Input.PushKey(ConsoleKey.DownArrow);
+        ConsoleUnderTest.Input.PushKey(s_downArrow);
         ConsoleUnderTest.Input.PushKey(ConsoleKey.Enter);
         // down to select back
-        ConsoleUnderTest.Input.PushKey(ConsoleKey.DownArrow);
+        ConsoleUnderTest.Input.PushKey(s_downArrow);
         ConsoleUnderTest.Input.PushKey(ConsoleKey.Enter);
         // then enter to exit
         ConsoleUnderTest.Input.PushKey(ConsoleKey.Enter);
@@ -134,20 +136,19 @@ public class DisplayTests : ConsoleTestBase
             (Type to search)   Done
             > [](sub/sub.md)
 
-            (                -[](../start.md)
+            (Type to search) -[](../start.md)
 
             > Done
               Back
               [](../start.md)
 
             (Type to search)    Done
-              Back
-            > [](../start.md)
+            > Back
+              [](../start.md)
 
-            (                 - [](sub/sub.md)
+            (Type to search)  - [](sub/sub.md)
 
             > Done
-              Back
               [](sub/sub.md)
 
             (Type to search)
@@ -236,7 +237,7 @@ public class DisplayTests : ConsoleTestBase
         var renderer = new NullRootRenderer();
 
         // Select the link from start.md to push it onto the stack before Root becomes null
-        ConsoleUnderTest.Input.PushKey(ConsoleKey.DownArrow);
+        ConsoleUnderTest.Input.PushKey(s_downArrow);
         ConsoleUnderTest.Input.PushKey(ConsoleKey.Enter);
 
         using var tempFiles = new TempFileManager();
@@ -261,7 +262,7 @@ public class DisplayTests : ConsoleTestBase
             (Type to search)   Done
             > [](sub/sub.md)
 
-            (                No content to display
+            (Type to search) No content to display
             No content to display
 
             """,

@@ -61,6 +61,10 @@
 | [Markdig](https://www.nuget.org/packages/Markdig) | `1.6.0` | `1.8.0` | [Diff](https://github.com/xoofx/markdig/compare/1.6.0...1.8.0) |
 | [Microsoft.Extensions.Http](https://www.nuget.org/packages/Microsoft.Extensions.Http) (`net10.0` only) | `11.0.0` | `11.0.1` | [Diff](https://github.com/dotnet/dotnet/compare/v11.0.0...v11.0.1) |
 | [Microsoft.NET.Test.Sdk](https://www.nuget.org/packages/Microsoft.NET.Test.Sdk) | `18.12.0` | `18.13.0` | [Diff](https://github.com/microsoft/vstest/compare/v18.12.0...v18.13.0) |
+| [Spectre.Console](https://www.nuget.org/packages/Spectre.Console) (`net10.0` only) | `0.57.2` | `0.58.0` | [Diff](https://github.com/spectreconsole/spectre.console/compare/0.57.2...0.58.0) |
+| [Spectre.Console.Cli](https://www.nuget.org/packages/Spectre.Console.Cli) (`net10.0` only) | `0.57.2` | `0.58.0` | [Diff](https://github.com/spectreconsole/spectre.console.cli/compare/0.57.2...0.58.0) |
+| [Spectre.Console.Json](https://www.nuget.org/packages/Spectre.Console.Json) (`net10.0` only) | `0.57.2` | `0.58.0` | [Diff](https://github.com/spectreconsole/spectre.console/compare/0.57.2...0.58.0) |
+| [Spectre.Console.Testing](https://www.nuget.org/packages/Spectre.Console.Testing) (`net10.0` only) | `0.57.2` | `0.58.0` | [Diff](https://github.com/spectreconsole/spectre.console/compare/0.57.2...0.58.0) |
 | [github/codeql-action/init](https://github.com/github/codeql-action) | `v4.39.4` | `v4.39.7` | [Diff](https://github.com/github/codeql-action/compare/v4.39.4...v4.39.7) |
 | [github/codeql-action/analyze](https://github.com/github/codeql-action) | `v4.39.4` | `v4.39.7` | [Diff](https://github.com/github/codeql-action/compare/v4.39.4...v4.39.7) |
 
