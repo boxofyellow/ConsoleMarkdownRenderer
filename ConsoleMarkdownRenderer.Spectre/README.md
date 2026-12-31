@@ -45,9 +45,9 @@ foreach (var link in result.Links)
 | `MarkdownRenderResult` | `Root` (`IRenderable?`), `Links`, `UnhandledTypes`, `UnknownEmphasisDelimiters`. |
 | `SpectreDisplayOptions` | All style properties use Spectre.Console types directly (`Style`, `TableBorder`, etc.). Supports JSON serialization. |
 | `ISpectreHeaderStyle` | Interface for heading styles; three built-in implementations below. |
-| `SpectreFigletHeaderStyle` | Renders headings as large ASCII art via Spectre.Console `FigletText`. |
+| `SpectreFigletTextStyle` | Renders headings as large ASCII art via Spectre.Console `FigletText`. |
 | `SpectreRuleHeaderStyle` | Renders headings as a titled horizontal rule (e.g. `──── Overview ────`). |
-| `SpectreStyleHeaderStyle` | Renders headings as inline styled markup. |
+| `SpectreTextStyle` | Renders headings as inline styled markup. |
 | `LinkItem` | A hyperlink found during rendering: `Url`, `Content`, `IsImage`. |
 | `UnknownEmphasisDelimiter` | An emphasis delimiter that fell into the catch-all rendering branch. |
 

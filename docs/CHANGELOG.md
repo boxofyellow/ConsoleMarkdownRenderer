@@ -13,10 +13,10 @@
     ```
   - Before (foreground only)
 
-    <img src="./rule-heading-before.svg" alt="White Overview title between double lines" />
+    <img src="https://github.com/user-attachments/assets/482854ed-b1ab-4054-8f27-45968030ff64" alt="White Overview title between double lines" />
   - After (blue background, bold and underline)
 
-    <img src="./rule-heading-after.svg" alt="Bold underlined Overview on blue, with the same double lines" />
+    <img src="https://github.com/user-attachments/assets/5ebf1123-51cf-45e7-b930-71c1fb87cb27" alt="Bold underlined Overview on blue, with the same double lines" />
 
 - [#428](https://github.com/boxofyellow/ConsoleMarkdownRenderer/pull/428): Render document-leading TOML front matter as styled text, preserving the `+++` fences without applying the metadata.
   - ```markdown
@@ -31,9 +31,9 @@
     +++
     ```
   - Before
-    <img src="https://github.com/user-attachments/assets/5a52b131-75af-4085-9b87-12a5d4253d97" />
+    <img alt="TOML front matter collapsed onto one plain line with curly quotes: +++ title = “Example” +++" src="https://github.com/user-attachments/assets/5a52b131-75af-4085-9b87-12a5d4253d97" />
   - After
-    <img src="https://github.com/user-attachments/assets/63fada40-98c9-4732-9d58-c3dd422a58fe" />
+    <img alt="TOML front matter on three lines in dim italic, with the +++ fences kept" src="https://github.com/user-attachments/assets/63fada40-98c9-4732-9d58-c3dd422a58fe" />
 
 - [#427](https://github.com/boxofyellow/ConsoleMarkdownRenderer/pull/427): Add `UseGfmPipeTables` to opt into strict GitHub Flavored Markdown pipe-table parsing without changing the default.
   - ```markdown
@@ -48,9 +48,9 @@
     | `a \| b` | Example | Extra cell |
 
   - Before
-    <img src="https://github.com/user-attachments/assets/0b6318d8-154e-4351-91f6-b7752b90582b" />
+    <img alt="Pipe table with an empty third header column, an Extra cell, and a literal backslash in a \| b" src="https://github.com/user-attachments/assets/0b6318d8-154e-4351-91f6-b7752b90582b" />
   - After
-    <img src="https://github.com/user-attachments/assets/568c7c27-96b0-4395-9ac0-336c531bea9f" />
+    <img alt="Two-column pipe table showing a | b, with the extra cell dropped" src="https://github.com/user-attachments/assets/568c7c27-96b0-4395-9ac0-336c531bea9f" />
 
 ### :wrench: Internal Improvements :wrench:
 - [#396](https://github.com/boxofyellow/ConsoleMarkdownRenderer/pull/396): Hide the `net8.0`-only dependency versions from Dependabot, treat MSBuild warnings (such as "doesn't support net8.0") as errors, and document the approach in [`docs/net8_dependency_versions.md`](net8_dependency_versions.md)
@@ -66,6 +66,7 @@
 - [#403](https://github.com/boxofyellow/ConsoleMarkdownRenderer/pull/403): Let `pr-code-style-mirror` and `pr-subset-mirror` create PRs that change workflow files by pushing with a GitHub App token (`allow-workflows`), report a clear `finalize_mirror_changelog` error when no mirror PR was created, and document the app setup in [`docs/agentic_workflow_github_app.md`](agentic_workflow_github_app.md)
 
 ### :writing_hand: Documentation :writing_hand:
+- [#431](https://github.com/boxofyellow/ConsoleMarkdownRenderer/pull/431): Document `RuleHeaderStyle` in the README, note that `WrapHeader` is ignored for it, and fix the heading style type names in the Spectre package README. Document in `docs/code-style.md` that changelog screenshots are attached to the PR and referenced by their `user-attachments` URL instead of being committed. Add descriptive `alt` text to the changelog screenshots that were missing it or used GitHub's default `alt="Image"`.
 - [#414](https://github.com/boxofyellow/ConsoleMarkdownRenderer/pull/414): Scope the README Build Status and API Compat badges to the `main` branch.
 - [#388](https://github.com/boxofyellow/ConsoleMarkdownRenderer/pull/388): Update `docs/code-style.md` with recurring review feedback: keep existing tests, `DataRow`s, and list items intact when inserting new ones.
 
@@ -89,6 +90,9 @@
 - [#405](https://github.com/boxofyellow/ConsoleMarkdownRenderer/pull/405): Bump `github/codeql-action/init` and `github/codeql-action/analyze` from 4.39.4 to 4.39.5
 - [#398](https://github.com/boxofyellow/ConsoleMarkdownRenderer/pull/398): Pin `Microsoft.Extensions.Http` to 11.0.1 in `ConsoleMarkdownRenderer.Example`, `ConsoleMarkdownRenderer.ExampleTests`, `ConsoleMarkdownRenderer.Fakes.Tests`, and `ConsoleMarkdownRenderer.Tests`, keeping their `net8.0` builds on the `net8.0`-compatible version
 - [#397](https://github.com/boxofyellow/ConsoleMarkdownRenderer/pull/397): Bump `Microsoft.Extensions.Http` and `Microsoft.NET.Test.Sdk`, keeping the `net8.0` builds of `ConsoleMarkdownRenderer.Fakes` and `ConsoleMarkdownRenderer.Spectre.Tests` on the `net8.0`-compatible `Microsoft.Extensions.Http` version
+
+### :new: New Contributors :new:
+- @dubstefu: https://github.com/boxofyellow/ConsoleMarkdownRenderer/pull/429
 
 **Full Changelog**: https://github.com/boxofyellow/ConsoleMarkdownRenderer/compare/v0.12.8...main
 
@@ -213,7 +217,7 @@
        at Spectre.Console.AnsiMarkup.Parse(String markup, Nullable`1 style)
     ```
   - After
-    <img alt="Image" src="https://github.com/user-attachments/assets/2193c6a5-5ed9-493f-91d2-899b564802bb" />
+    <img alt="Text with &lt;span&gt;html rendered with &lt;span&gt;html highlighted in green, without an exception" src="https://github.com/user-attachments/assets/2193c6a5-5ed9-493f-91d2-899b564802bb" />
 
 ### :wrench: Internal Improvements :wrench:
 - [#330](https://github.com/boxofyellow/ConsoleMarkdownRenderer/pull/330): Scope the scheduled Markdown robustness workflow to the property-based suite and scale its fixed scheduled seed list from 24 to 2,400 (115,200 render cases).
@@ -264,7 +268,7 @@
          /Users/boxofyellow/Repos/ConsoleMarkdownRenderer/ConsoleMarkdownRenderer.Spectre/ObjectRenderers/ConsoleRendererBase.cs:166
     ```
   - After
-    <img alt="Image" src="https://github.com/user-attachments/assets/c37832cc-1c46-4f2b-aa3e-b046320590ac" />
+    <img alt="Empty code block rendered as an empty panel with a truncated c… language label" src="https://github.com/user-attachments/assets/c37832cc-1c46-4f2b-aa3e-b046320590ac" />
 
 ### :copilot: Agentic Workflows :copilot:
 - [#298](https://github.com/boxofyellow/ConsoleMarkdownRenderer/pull/298): Remove the weekly `schedule` trigger from the Dependency Feature Scout workflow — it now runs only when `ConsoleMarkdownRenderer.Spectre/ConsoleMarkdownRenderer.Spectre.csproj` is updated (plus `workflow_dispatch`)
@@ -315,9 +319,9 @@
     | 7 | 8 | 9 |
     +---+---+---+
   - Before
-    <img alt="Image" src="https://github.com/user-attachments/assets/11bf7e7d-ae14-460a-8664-0295ee6917b2" />
+    <img alt="Headerless grid table with 1 2 3 separated from the other rows as a header" src="https://github.com/user-attachments/assets/11bf7e7d-ae14-460a-8664-0295ee6917b2" />
   - After
-    <img alt="Image" src="https://github.com/user-attachments/assets/e31d65ac-5c18-4aa7-b4d9-a03173968a03" />
+    <img alt="Headerless grid table with 1 2 3 rendered as a data row alongside 4 5 6 and 7 8 9" src="https://github.com/user-attachments/assets/e31d65ac-5c18-4aa7-b4d9-a03173968a03" />
 
 - [#253](https://github.com/boxofyellow/ConsoleMarkdownRenderer/pull/253): Syntax-highlight `json` fenced code blocks with Spectre.Console.Json
   - ````markdown
@@ -342,9 +346,9 @@
     }
     ```
   - Before
-    <img alt="Image" src="https://github.com/user-attachments/assets/8e8b552b-2841-4518-8b96-c3d3146dfa44" />
+    <img alt="JSON code block in a json panel, all text yellow on a blue background" src="https://github.com/user-attachments/assets/8e8b552b-2841-4518-8b96-c3d3146dfa44" />
   - After
-    <img alt="Image" src="https://github.com/user-attachments/assets/d7184a7e-e8b4-422d-a354-7b6e0fa82479" />
+    <img alt="JSON code block in a json panel with keys, strings, numbers, booleans and null in different colors" src="https://github.com/user-attachments/assets/d7184a7e-e8b4-422d-a354-7b6e0fa82479" />
 
 - [#242](https://github.com/boxofyellow/ConsoleMarkdownRenderer/pull/242): Recognize GitHub-style alert blocks nested in lists and other containers
   - ```markdown
@@ -357,9 +361,9 @@
        > [!WARNING]
        > This deletes data.
   - Before
-    <img alt="Image" src="https://github.com/user-attachments/assets/d9ecbe62-b1fe-4f03-9efa-e6d4eb690560" />
+    <img alt="Warning alert inside a numbered list rendered as a plain quote with the literal [!WARNING] marker" src="https://github.com/user-attachments/assets/d9ecbe62-b1fe-4f03-9efa-e6d4eb690560" />
   - After
-    <img alt="Image" src="https://github.com/user-attachments/assets/7738a188-adb1-4618-ab5e-ad782528e2a3" />
+    <img alt="Warning alert inside a numbered list rendered as a yellow panel titled WARNING" src="https://github.com/user-attachments/assets/7738a188-adb1-4618-ab5e-ad782528e2a3" />
 
 - [#241](https://github.com/boxofyellow/ConsoleMarkdownRenderer/pull/241): Fill code block background across full panel width
   - ````markdown
@@ -378,9 +382,9 @@
     }
     ```
   - Before
-    <img alt="Image" src="https://github.com/user-attachments/assets/a0de86d0-8fae-4bee-b588-e3e16f891726" />
+    <img alt="C# code block in a panel with the blue background only behind the text on each line" src="https://github.com/user-attachments/assets/a0de86d0-8fae-4bee-b588-e3e16f891726" />
   - After
-    <img alt="Image" src="https://github.com/user-attachments/assets/803e0300-907e-421e-a302-61e468ace9cb" />
+    <img alt="C# code block in a panel with the blue background filling the full width" src="https://github.com/user-attachments/assets/803e0300-907e-421e-a302-61e468ace9cb" />
 
 - [#240](https://github.com/boxofyellow/ConsoleMarkdownRenderer/pull/240): Enable CJK-friendly emphasis parsing in the Markdig pipeline
   - ```markdown
@@ -389,9 +393,9 @@
   - Rendered
     私は**「重要」**だと思う
   - Before
-    <img alt="Image" src="https://github.com/user-attachments/assets/6fadaa80-36aa-4847-95b2-74a7396b2c5a" />
+    <img alt="Japanese sentence with literal ** around 「重要」 instead of bold" src="https://github.com/user-attachments/assets/6fadaa80-36aa-4847-95b2-74a7396b2c5a" />
   - After
-    <img alt="Image" src="https://github.com/user-attachments/assets/9e1295fc-f993-4d37-be69-7623ec9b4867" />
+    <img alt="Japanese sentence with 「重要」 in bold" src="https://github.com/user-attachments/assets/9e1295fc-f993-4d37-be69-7623ec9b4867" />
 
 - [#239](https://github.com/boxofyellow/ConsoleMarkdownRenderer/pull/239): Respect LineBreakInline.IsHard so soft line breaks render as spaces
   - ```markdown
@@ -406,9 +410,9 @@
     > 
     > A real new line
   - Before
-    <img alt="Image" src="https://github.com/user-attachments/assets/c816420b-74ed-42b4-8039-44af26155045" />
+    <img alt="Quote with line one and line two on separate lines, then A real new line" src="https://github.com/user-attachments/assets/c816420b-74ed-42b4-8039-44af26155045" />
   - After
-    <img alt="Image" src="https://github.com/user-attachments/assets/77d659e8-1f27-4ace-8689-9ce85bf8d9cd" />
+    <img alt="Quote with line one line two joined on one line, then A real new line" src="https://github.com/user-attachments/assets/77d659e8-1f27-4ace-8689-9ce85bf8d9cd" />
 
 ### :copilot: Agentic Workflows :copilot:
 - [#277](https://github.com/boxofyellow/ConsoleMarkdownRenderer/pull/277): Allow the pr-subset-mirror workflow to mirror changes to any file (set `create-pull-request` `protected-files: allowed`)
@@ -459,9 +463,9 @@
     > 1. Item one in the list
     > 1. Item two with some `code`
   - Before
-    <img alt="Image" src="https://github.com/user-attachments/assets/2659fa86-4837-4552-b7bb-73fd9362464b" />
+    <img alt="Quote containing a numbered list, drawn inside a full box" src="https://github.com/user-attachments/assets/2659fa86-4837-4552-b7bb-73fd9362464b" />
   - After
-    <img alt="Image" src="https://github.com/user-attachments/assets/c3f21d2d-c256-48fa-b737-1f3f3eb26776" />
+    <img alt="Quote containing a numbered list, drawn with a single vertical bar on the left" src="https://github.com/user-attachments/assets/c3f21d2d-c256-48fa-b737-1f3f3eb26776" />
 
 - [#227](https://github.com/boxofyellow/ConsoleMarkdownRenderer/pull/227): Render math blocks and fenced code block info in Spectre `Panel` widgets when the label/info is present, with configurable `MathBlockPanelBorder` and `FencedCodeBlockInfoPanelBorder` styling (both default to `BoxBorder.Rounded`).
   - ````markdown
@@ -482,9 +486,9 @@
     print('hello')
     ```
   - Before
-    <img alt="Image" src="https://github.com/user-attachments/assets/862843b9-6c35-4317-8e8f-ecfde0613568" />
+    <img alt="Math block and Python code block rendered as highlighted text without panels" src="https://github.com/user-attachments/assets/862843b9-6c35-4317-8e8f-ecfde0613568" />
   - After
-    <img alt="Image" src="https://github.com/user-attachments/assets/107ac7fb-6e4b-4019-b0fd-b0ba95ac5098" />
+    <img alt="Math block and Python code block each in a panel labelled Math and python" src="https://github.com/user-attachments/assets/107ac7fb-6e4b-4019-b0fd-b0ba95ac5098" />
 
 - [#225](https://github.com/boxofyellow/ConsoleMarkdownRenderer/pull/225): Enable live search on the link-navigation `SelectionPrompt` so long lists of links can be filtered by typing
 - [#224](https://github.com/boxofyellow/ConsoleMarkdownRenderer/pull/224): Render GitHub-style alert blocks in Spectre `Panel` widgets by default, with configurable `AlertPanelBorder` styling.
@@ -502,9 +506,9 @@
     > [!WARNING]
     > Urgent info that needs attention.
   - Before
-    <img alt="Image" src="https://github.com/user-attachments/assets/3d783b03-5ebd-4fc1-9dc7-280795cd2d18" />
+    <img alt="NOTE and WARNING alerts in plain boxes, with colored [NOTE] and [WARNING] labels inside" src="https://github.com/user-attachments/assets/3d783b03-5ebd-4fc1-9dc7-280795cd2d18" />
   - After
-    <img alt="Image" src="https://github.com/user-attachments/assets/66301aad-397f-4f55-be63-3a682d72f50c" />
+    <img alt="NOTE and WARNING alerts in blue and yellow rounded panels, with the kind in each panel title" src="https://github.com/user-attachments/assets/66301aad-397f-4f55-be63-3a682d72f50c" />
 
 
 - [#214](https://github.com/boxofyellow/ConsoleMarkdownRenderer/pull/214): Add a dedicated renderer for GitHub-style alert blocks (`AlertBlock`) that renders the kind label with a configurable per-kind style (`AlertNote`, `AlertTip`, `AlertImportant`, `AlertWarning`, `AlertCaution`).
@@ -522,9 +526,9 @@
     > [!WARNING]
     > Urgent info that needs attention.
   - Before
-    <img alt="Image" src="https://github.com/user-attachments/assets/a91cafe5-f848-453c-8ff4-a32844a31eab" />
+    <img alt="NOTE and WARNING alerts rendered as plain boxed quotes with no kind label" src="https://github.com/user-attachments/assets/a91cafe5-f848-453c-8ff4-a32844a31eab" />
   - After
-    <img alt="Image" src="https://github.com/user-attachments/assets/3d783b03-5ebd-4fc1-9dc7-280795cd2d18" />
+    <img alt="NOTE and WARNING alerts in plain boxes, with colored [NOTE] and [WARNING] labels inside" src="https://github.com/user-attachments/assets/3d783b03-5ebd-4fc1-9dc7-280795cd2d18" />
 
 - [#198](https://github.com/boxofyellow/ConsoleMarkdownRenderer/pull/198): Add `DisplayOptions.TableExpand` for opt-in full-width Markdown table rendering
 - [#200](https://github.com/boxofyellow/ConsoleMarkdownRenderer/pull/200): Render Markdig citation inline syntax with a configurable `Citation` style.
@@ -534,9 +538,9 @@
   - Rendered
     Use inline citations such as ^^The C Programming Language^^ within prose.
   - Before
-    <img alt="Image" src="https://github.com/user-attachments/assets/5516e548-ca0f-435c-ad64-1f2ed50ad50e" />
+    <img alt="Sentence with the citation this note rendered as plain text" src="https://github.com/user-attachments/assets/5516e548-ca0f-435c-ad64-1f2ed50ad50e" />
   - After
-    <img alt="Image" src="https://github.com/user-attachments/assets/7ab42b4c-c12c-4e14-9f2a-bf0a1e5b7bcc" />
+    <img alt="Sentence with the citation this note rendered in italic" src="https://github.com/user-attachments/assets/7ab42b4c-c12c-4e14-9f2a-bf0a1e5b7bcc" />
 
 ### :wrench: Internal Improvements :wrench:
 - [#226](https://github.com/boxofyellow/ConsoleMarkdownRenderer/pull/226): Forward arguments from `scripts/build-all.sh` and `scripts/test-all.sh` to `dotnet`.
@@ -607,9 +611,9 @@
     ^^ This is a document footer with **bold** content.
     ^^ Footer lines are prefixed with `^^` in the Markdown source.
   - Before
-    <img width="407" height="42" alt="Image" src="https://github.com/user-attachments/assets/7d52bfd6-5f85-49da-933c-e5da1b505754" />
+    <img width="407" height="42" alt="Footer lines rendered as ordinary paragraph text" src="https://github.com/user-attachments/assets/7d52bfd6-5f85-49da-933c-e5da1b505754" />
   - After
-    <img width="426" height="77" alt="Image" src="https://github.com/user-attachments/assets/8580cd93-6d6a-4395-965e-eca1e930682c" />
+    <img width="426" height="77" alt="Footer lines rendered in dim italic below a horizontal line, inside a box" src="https://github.com/user-attachments/assets/8580cd93-6d6a-4395-965e-eca1e930682c" />
 - [#167](https://github.com/boxofyellow/ConsoleMarkdownRenderer/pull/167): Render Markdig YAML front matter blocks
   - ```markdown
     ---
@@ -633,9 +637,9 @@
 
     ## Hello
   - Before
-    <img width="179" height="160" alt="Image" src="https://github.com/user-attachments/assets/12acafa6-5e1b-4e6c-9a96-2dd231eff7b6" />
+    <img width="179" height="160" alt="YAML front matter rendered as plain text between horizontal lines, followed by the Hello heading" src="https://github.com/user-attachments/assets/12acafa6-5e1b-4e6c-9a96-2dd231eff7b6" />
   - After
-    <img width="179" height="160" alt="Image" src="https://github.com/user-attachments/assets/b6f0d40d-0fad-445a-be9b-5774c48d3e65" />
+    <img width="179" height="160" alt="YAML front matter in dim italic with the --- fences kept, followed by the Hello heading" src="https://github.com/user-attachments/assets/b6f0d40d-0fad-445a-be9b-5774c48d3e65" />
 - [#166](https://github.com/boxofyellow/ConsoleMarkdownRenderer/pull/166): Render SmartyPants typographic substitutions in prose
   - ```markdown
     She said "Hello" -- this is 'great' --- with so on...
@@ -643,9 +647,9 @@
   - Rendered
     She said "Hello" -- this is 'great' --- with so on...
   - Before
-    <img width="387" height="26" alt="Image" src="https://github.com/user-attachments/assets/6918e08d-a579-4674-bf21-2ffdd576bbf9" />
+    <img width="387" height="26" alt="Sentence with straight quotes, --, --- and ... left as typed" src="https://github.com/user-attachments/assets/6918e08d-a579-4674-bf21-2ffdd576bbf9" />
   - After
-    <img width="354" height="23" alt="Image" src="https://github.com/user-attachments/assets/bbf2c8be-11ec-4417-bbce-5b4ff4dcc915" />
+    <img width="354" height="23" alt="Sentence with curly quotes, en and em dashes, and an ellipsis character" src="https://github.com/user-attachments/assets/bbf2c8be-11ec-4417-bbce-5b4ff4dcc915" />
 
 
 ### :wrench: Internal Improvements :wrench:
@@ -674,9 +678,9 @@
     | a | b | c |
     | dd | ee | ff |
   - Before
-    <img width="222" height="97" alt="Image" src="https://github.com/user-attachments/assets/fce577de-34d3-478f-9cd5-611617e640f1" />
+    <img width="222" height="97" alt="Table with left, center and right columns, all cells left-aligned" src="https://github.com/user-attachments/assets/fce577de-34d3-478f-9cd5-611617e640f1" />
   - After
-    <img width="222" height="97" alt="Image" src="https://github.com/user-attachments/assets/3ba697ad-8197-453d-894a-c1893edaf12c" />
+    <img width="222" height="97" alt="Table with the center column centered and the right column right-aligned" src="https://github.com/user-attachments/assets/3ba697ad-8197-453d-894a-c1893edaf12c" />
 - [#132](https://github.com/boxofyellow/ConsoleMarkdownRenderer/pull/132): Render Markdig CustomContainer admonition blocks
   - ```markdown
     :::note
@@ -688,9 +692,9 @@
     This is a *note* admonition with **bold** content.
     :::
   - Before
-    <img width="314" height="22" alt="Image" src="https://github.com/user-attachments/assets/17f529a2-17c3-4a18-bd47-145befff5acb" />
+    <img width="314" height="22" alt="Note admonition rendered as a plain paragraph" src="https://github.com/user-attachments/assets/17f529a2-17c3-4a18-bd47-145befff5acb" />
   - After
-    <img width="338" height="58" alt="Image" src="https://github.com/user-attachments/assets/6b66b0fd-9cfa-4b40-8733-236ed5ab4b39" />
+    <img width="338" height="58" alt="Note admonition rendered in a box with a bold note label" src="https://github.com/user-attachments/assets/6b66b0fd-9cfa-4b40-8733-236ed5ab4b39" />
 - [#133](https://github.com/boxofyellow/ConsoleMarkdownRenderer/pull/133): Emit OSC 8 terminal hyperlinks from WriteLink via Spectre Markup
 - [#142](https://github.com/boxofyellow/ConsoleMarkdownRenderer/pull/142): Render Markdig Figure and FigureCaption blocks
   - ```markdown
@@ -703,9 +707,9 @@
     ![sample](http://example.com/img.png)
     ^^^
   - Before
-    <img width="267" height="19" alt="Image" src="https://github.com/user-attachments/assets/64547b87-32eb-48d8-954b-c547443595f3" />
+    <img width="267" height="19" alt="Figure rendered as just the image link, with the caption missing" src="https://github.com/user-attachments/assets/64547b87-32eb-48d8-954b-c547443595f3" />
   - After
-    <img width="293" height="66" alt="Image" src="https://github.com/user-attachments/assets/0d44e717-9397-4bbf-8a95-2ab942e25140" />
+    <img width="293" height="66" alt="Figure rendered in a box with the italic caption above the image link" src="https://github.com/user-attachments/assets/0d44e717-9397-4bbf-8a95-2ab942e25140" />
 - [#144](https://github.com/boxofyellow/ConsoleMarkdownRenderer): Expose Spectre.Console Rule style for thematic breaks
 - [#145](https://github.com/boxofyellow/ConsoleMarkdownRenderer/pull/145): Render Markdig MathInline and MathBlock nodes
   - ```markdown
@@ -722,9 +726,9 @@
     \int_0^1 x^2 dx = \frac{1}{3}
     $$
   - Before
-    <img width="264" height="60" alt="Image" src="https://github.com/user-attachments/assets/223966a1-956a-42c2-acb2-17f23d682484" />
+    <img width="264" height="60" alt="Inline math missing from the sentence, and block math styled like code" src="https://github.com/user-attachments/assets/223966a1-956a-42c2-acb2-17f23d682484" />
   - After
-    <img width="264" height="60" alt="Image" src="https://github.com/user-attachments/assets/c3be7ff6-0267-4c2a-98f0-48b6b913ef38" />
+    <img width="264" height="60" alt="Inline and block math both highlighted in magenta" src="https://github.com/user-attachments/assets/c3be7ff6-0267-4c2a-98f0-48b6b913ef38" />
 
 ### :wrench: Internal Improvements :wrench:
 - [#129](https://github.com/boxofyellow/ConsoleMarkdownRenderer/pull/129): Use ConfigureAwait(false) on awaits in published library code
@@ -791,9 +795,9 @@
     :   A citrus fruit.
     :   Also a color.
   - Before
-    <img width="211" height="51" alt="Image" src="https://github.com/user-attachments/assets/10a0117d-c9b5-4d70-b9b3-b48ae2f38c46" />
+    <img width="211" height="51" alt="Definition list showing only the definitions, without the terms Apple and Orange" src="https://github.com/user-attachments/assets/10a0117d-c9b5-4d70-b9b3-b48ae2f38c46" />
   - After
-    <img width="254" height="115" alt="Image" src="https://github.com/user-attachments/assets/5f0cb9db-56c7-49c4-a159-30ee60981c51" />
+    <img width="254" height="115" alt="Definition list in a box with the bold terms Apple and Orange above their definitions" src="https://github.com/user-attachments/assets/5f0cb9db-56c7-49c4-a159-30ee60981c51" />
 - [#112](https://github.com/boxofyellow/ConsoleMarkdownRenderer/pull/112): Render Markdig EmojiInline nodes with DisplayOptions.Emojis gate
   - ```markdown
     :smile: :-) 😅
@@ -801,9 +805,9 @@
   - Rendered
     :smile: :-) 😅
   - Before
-    <img width="110" height="20" alt="Image" src="https://github.com/user-attachments/assets/76a60e22-6351-4d19-9118-606f7c8df781" />
+    <img width="110" height="20" alt="Literal :smile: and :-) shortcodes next to one emoji" src="https://github.com/user-attachments/assets/76a60e22-6351-4d19-9118-606f7c8df781" />
   - After
-    <img width="67" height="19" alt="Image" src="https://github.com/user-attachments/assets/a21a9aa7-0cad-4cd5-9cdf-fe2e74a649fa" />
+    <img width="67" height="19" alt="Three emoji, with :smile: and :-) converted" src="https://github.com/user-attachments/assets/a21a9aa7-0cad-4cd5-9cdf-fe2e74a649fa" />
 - [#113](https://github.com/boxofyellow/ConsoleMarkdownRenderer/pull/113): Render headings via Spectre.Console FigletText (IHeaderStyle, default H1)
    - ```markdown
      # Header 1
@@ -817,9 +821,9 @@
      ## Header 2
      text 2
    - Before
-     <img width="110" height="124" alt="Image" src="https://github.com/user-attachments/assets/363b188b-af98-4cd1-ab46-011d37433f6d" />
+     <img width="110" height="124" alt="Headings rendered as highlighted # Header 1 # and ## Header 2 ## text" src="https://github.com/user-attachments/assets/363b188b-af98-4cd1-ab46-011d37433f6d" />
    - After
-     <img width="370" height="186" alt="Image" src="https://github.com/user-attachments/assets/29af19fd-a50b-4b7d-abea-22e65ef4e13a" />
+     <img width="370" height="186" alt="Header 1 rendered as large FIGlet ASCII art, with ## Header 2 ## still highlighted text" src="https://github.com/user-attachments/assets/29af19fd-a50b-4b7d-abea-22e65ef4e13a" />
 
 ### :writing_hand: Documentation :writing_hand:
 - [#89](https://github.com/boxofyellow/ConsoleMarkdownRenderer/pull/89): Fix Downloads badge link in README.md
