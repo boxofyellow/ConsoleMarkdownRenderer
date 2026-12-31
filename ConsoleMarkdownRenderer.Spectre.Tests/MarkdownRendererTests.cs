@@ -371,6 +371,35 @@ public class MarkdownRendererTests : ConsoleTestBase
         }
     }
 
+    [Timeout(TestTimeouts.Render)]
+    [TestMethod]
+    [DataRow(false, false)]
+    [DataRow(true,  false)]
+    [DataRow(false, true )]
+    [DataRow(true,  true )]
+    public void RendererTests_RuleTitleUsesHeaderStyle(bool foreground, bool styled)
+    {
+        var options = new SpectreDisplayOptions();
+        var style = new SpectreRuleHeaderStyle(foreground: foreground ? Color.Red : null, border: BoxBorder.Double)
+        {
+            Background = styled ? Color.Blue : null,
+            Decoration = styled ? Decoration.Bold | Decoration.Underline : Decoration.None,
+        };
+        options.Headers.Clear();
+        options.Headers.Add(style);
+
+        var root = Renderer("# [green]Draft[/]", options);
+        var segments = root.Render(new RenderOptions(ConsoleUnderTest.Profile.Capabilities, new Size(80, 24)), maxWidth: 80).ToList();
+
+        var title = segments.FirstOrDefault(s => s.Text.Contains("Draft"));
+        Assert.IsNotNull(title);
+        Assert.Contains("[green]Draft[/]", string.Concat(segments.Select(s => s.Text)));
+        Assert.AreEqual(style.Foreground ?? Color.Default, title.Style.Foreground);
+        Assert.AreEqual(style.Background ?? Color.Default, title.Style.Background);
+        Assert.AreEqual(style.Decoration, title.Style.Decoration);
+        Assert.IsTrue(segments.Any(s => s.Text.Contains('═')));
+    }
+
     [Timeout(TestTimeouts.Unit)]
     [TestMethod]
     public void RendererTests_FigletHeaderOnlyAppliesToConfiguredLevel()

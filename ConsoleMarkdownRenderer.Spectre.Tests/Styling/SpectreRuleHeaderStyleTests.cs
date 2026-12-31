@@ -80,14 +80,29 @@ public class SpectreRuleHeaderStyleTests
 
     [Timeout(TestTimeouts.Unit)]
     [TestMethod]
-    public void Has_Hard_Coded_ISpectreHeaderStyle_Values()
+    public void TitleStyle_Defaults_To_No_Background_Or_Decoration()
     {
-        // SpectreRuleHeaderStyle does not support a background color or text decoration so those
-        // members on the ISpectreHeaderStyle interface are hard-coded.
         ISpectreHeaderStyle rule = new SpectreRuleHeaderStyle(foreground: Color.Green);
 
         TestUtilities.AssertTheseMatch(Color.Green, rule.Foreground, shouldMatch: true);
         Assert.IsNull(rule.Background);
         TestUtilities.AssertTheseMatch(Decoration.None, rule.Decoration, shouldMatch: true);
+    }
+
+    [Timeout(TestTimeouts.Unit)]
+    [TestMethod]
+    [DataRow(true,  true,  true )]
+    [DataRow(true,  false, false)]
+    [DataRow(false, true,  false)]
+    public void Equality_Includes_TitleStyle(bool background, bool decorated, bool shouldMatch)
+    {
+        var expected = new SpectreRuleHeaderStyle { Background = Color.Blue, Decoration = Decoration.Bold };
+        var actual = new SpectreRuleHeaderStyle
+        {
+            Background = background ? Color.Blue : null,
+            Decoration = decorated ? Decoration.Bold : Decoration.None,
+        };
+
+        TestUtilities.AssertTheseMatch(expected, actual, shouldMatch);
     }
 }

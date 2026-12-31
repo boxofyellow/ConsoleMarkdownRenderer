@@ -26,6 +26,8 @@ public sealed class SpectreRuleHeaderStyle : ISpectreHeaderStyle
 
         var justificationPropertyName = JsonWriteHelpers.ConvertName(nameof(Justification), options).ToLowerInvariant();
         var foregroundPropertyName = JsonWriteHelpers.ConvertName(nameof(Foreground), options).ToLowerInvariant();
+        var backgroundPropertyName = JsonWriteHelpers.ConvertName(nameof(Background), options).ToLowerInvariant();
+        var decorationPropertyName = JsonWriteHelpers.ConvertName(nameof(Decoration), options).ToLowerInvariant();
         var borderPropertyName = JsonWriteHelpers.ConvertName(nameof(Border), options).ToLowerInvariant();
 
         foreach (var prop in properties)
@@ -40,6 +42,14 @@ public sealed class SpectreRuleHeaderStyle : ISpectreHeaderStyle
             else if (propNameLower == foregroundPropertyName)
             {
                 foreground = prop.Value.Deserialize<Color?>(options);
+            }
+            else if (propNameLower == backgroundPropertyName)
+            {
+                Background = prop.Value.Deserialize<Color?>(options);
+            }
+            else if (propNameLower == decorationPropertyName)
+            {
+                Decoration = prop.Value.Deserialize<Decoration>(options);
             }
             else if (propNameLower == borderPropertyName)
             {
@@ -63,22 +73,31 @@ public sealed class SpectreRuleHeaderStyle : ISpectreHeaderStyle
 
     public BoxBorder? Border { get; }
 
-    Color? ISpectreHeaderStyle.Background => null;
+    public Color? Background { get; init; }
 
-    Decoration ISpectreHeaderStyle.Decoration => Decoration.None;
+    public Decoration Decoration { get; init; }
 
     public override bool Equals(object? obj)
         => obj is SpectreRuleHeaderStyle other
             && Justification == other.Justification
             && Equals(Foreground, other.Foreground)
+            && Equals(Background, other.Background)
+            && Decoration == other.Decoration
             && Border == other.Border;
 
-    public override int GetHashCode() => HashCode.Combine(Justification, Foreground, Border);
+    public override int GetHashCode() => HashCode.Combine(
+        Justification,
+        Foreground,
+        Background,
+        Decoration,
+        Border);
 
     internal void Write(Utf8JsonWriter writer, JsonSerializerOptions options)
     {
         JsonWriteHelpers.WriteProperty(writer, options, nameof(Justification), Justification);
         JsonWriteHelpers.WriteProperty(writer, options, nameof(Foreground), Foreground);
         JsonWriteHelpers.WriteProperty(writer, options, nameof(Border), Border);
+        JsonWriteHelpers.WriteProperty(writer, options, nameof(Background), Background);
+        JsonWriteHelpers.WriteProperty(writer, options, nameof(Decoration), Decoration);
     }
 }

@@ -82,15 +82,46 @@ public class RuleHeaderStyleTests : TestBase
 
     [Timeout(TestTimeouts.Unit)]
     [TestMethod]
-    public void Has_Hard_Coded_IHeaderStyle_Values()
+    public void TitleStyle_Defaults_To_No_Background_Or_Decoration()
     {
-        // RuleHeaderStyle does not support a background color or text decoration so those
-        // members on the IHeaderStyle interface are hard-coded.
         IHeaderStyle rule = new RuleHeaderStyle(foreground: TextColor.Green);
 
         TestUtilities.AssertTheseMatch(TextColor.Green, rule.Foreground, shouldMatch: true);
         Assert.IsNull(rule.Background);
         TestUtilities.AssertTheseMatch(TextDecoration.None, rule.Decoration, shouldMatch: true);
+    }
+
+    [Timeout(TestTimeouts.Unit)]
+    [TestMethod]
+    [DataRow(true,  true,  true )]
+    [DataRow(true,  false, false)]
+    [DataRow(false, true,  false)]
+    public void Equality_Includes_TitleStyle(bool background, bool decorated, bool shouldMatch)
+    {
+        var expected = new RuleHeaderStyle { Background = TextColor.Blue, Decoration = TextDecoration.Bold };
+        var actual = new RuleHeaderStyle
+        {
+            Background = background ? TextColor.Blue : null,
+            Decoration = decorated ? TextDecoration.Bold : TextDecoration.None,
+        };
+
+        TestUtilities.AssertTheseMatch(expected, actual, shouldMatch);
+    }
+
+    [Timeout(TestTimeouts.Unit)]
+    [TestMethod]
+    public void Can_Round_Trip_TitleStyle_Through_Spectre()
+    {
+        var style = new RuleHeaderStyle(foreground: TextColor.Green)
+        {
+            Background = TextColor.Blue,
+            Decoration = TextDecoration.Bold | TextDecoration.Underline,
+        };
+
+        var spectre = style.ToSpectreHeaderStyle();
+        Assert.AreEqual(Color.Blue, spectre.Background);
+        Assert.AreEqual(Decoration.Bold | Decoration.Underline, spectre.Decoration);
+        TestUtilities.AssertTheseMatch(style, spectre.ToHeaderStyle(), shouldMatch: true);
     }
 
     [Timeout(TestTimeouts.Unit)]

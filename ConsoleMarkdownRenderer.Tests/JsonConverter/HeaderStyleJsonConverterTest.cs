@@ -84,6 +84,21 @@ public class HeaderStyleJsonConverterTest : TestBase
 
     [Timeout(TestTimeouts.Unit)]
     [TestMethod]
+    public void Can_Round_Trip_Styled_RuleHeaderStyle()
+        => TestJsonHelper.RoundTrip<IHeaderStyle>(
+            $$"""
+            {
+                "{{HeaderStyleJsonConverter.TypeDiscriminator}}": "{{nameof(RuleHeaderStyle)}}",
+                "{{nameof(RuleHeaderStyle.Background)}}": { "Named": "{{nameof(TextColor.Blue)}}" },
+                "{{nameof(RuleHeaderStyle.Decoration)}}": {{(int)(TextDecoration.Bold | TextDecoration.Underline)}}
+            }
+            """,
+            new RuleHeaderStyle { Background = TextColor.Blue, Decoration = TextDecoration.Bold | TextDecoration.Underline },
+            _options,
+            assertNoDefaultEnums: false);
+
+    [Timeout(TestTimeouts.Unit)]
+    [TestMethod]
     public void Can_Deserialize_HeaderStyle_ForRuleHeaderStyle()
         => TestJsonHelper.RoundTrip<IHeaderStyle>(
             $$"""

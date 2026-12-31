@@ -93,13 +93,11 @@ internal class ConsoleHeadingBlockRenderer : ConsoleObjectRendererBase<HeadingBl
 
     private static void WriteRule(ConsoleRenderer renderer, SpectreRuleHeaderStyle ruleStyle, string text)
     {
-        // The heading content becomes the rule title; Foreground (when set) is applied to
-        // the title via wrapping markup. Rule.Title is parsed as markup so any bracket
-        // characters in the heading text are escaped first.
         var titleMarkup = Markup.Escape(text);
-        if (ruleStyle.Foreground is { } color)
+        var markup = ((ISpectreHeaderStyle)ruleStyle).ToMarkup();
+        if (!string.IsNullOrEmpty(markup))
         {
-            titleMarkup = $"[{color.ToMarkup()}]{titleMarkup}[/]";
+            titleMarkup = $"[{markup}]{titleMarkup}[/]";
         }
         var rule = new Rule(titleMarkup);
         if (ruleStyle.Justification.HasValue)
