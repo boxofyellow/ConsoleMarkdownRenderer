@@ -1,9 +1,12 @@
 namespace BoxOfYellow.ConsoleMarkdownRenderer.Spectre.Tests;
 
 /// <summary>
-/// Bounded, deterministic property-based Markdown coverage. By default this runs two fixed seeds;
-/// set <c>CONSOLE_MARKDOWN_RENDERER_PROPERTY_TEST_BUDGET=scheduled</c> to run every explicit seed.
-/// Each generated case remains replayable by its seed and index through <see cref="MarkdownGenerator.GetCase"/>.
+/// Bounded property-based Markdown coverage. Each run picks one run seed (random on net10.0, fixed on
+/// net8.0) or uses <c>CONSOLE_MARKDOWN_RENDERER_PROPERTY_TEST_SEED</c>, and derives its generator seeds
+/// from it. By default this runs two derived seeds; set
+/// <c>CONSOLE_MARKDOWN_RENDERER_PROPERTY_TEST_BUDGET=scheduled</c> to run more. Failures report the run
+/// seed so the whole run can be replayed, and each case remains replayable by its generator seed and
+/// index through <see cref="MarkdownGenerator.GetCase"/>.
 /// </summary>
 [TestClass]
 public class PropertyBasedMarkdownSuiteTests : ConsoleTestBase
@@ -31,6 +34,7 @@ public class PropertyBasedMarkdownSuiteTests : ConsoleTestBase
 
             Assert.Fail(
                 $"Generated Markdown failed [case: {caseLabel}] [width: {width}] "
+                + $"[replay: {PropertyBasedMarkdownTestCases.SeedEnvironmentVariable}={PropertyBasedMarkdownTestCases.RunSeed}] "
                 + $"[shrunk input: {Escape(smallestFailure)}]{Environment.NewLine}{exception}");
             throw;
         }

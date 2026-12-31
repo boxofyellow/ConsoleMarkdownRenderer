@@ -49,6 +49,14 @@ internal static class MarkdownGenerator
         return Generate(seed)[caseIndex];
     }
 
+    public static IReadOnlyList<int> DeriveSeeds(int runSeed, int count)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegative(count);
+
+        var random = new DeterministicRandom(unchecked((uint)runSeed));
+        return Enumerable.Range(0, count).Select(_ => random.Next(int.MaxValue)).ToArray();
+    }
+
     private static string GenerateBlock(
         DeterministicRandom random,
         int kind,

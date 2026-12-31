@@ -4,23 +4,23 @@ on:
   schedule:
     - cron: '23 4 * * 0'
   workflow_dispatch:
+    inputs:
+      seed:
+        description: 'Run seed to replay (leave empty to pick a random seed)'
+        required: false
+        type: string
 
 permissions:
   contents: read
 
 jobs:
   property-based-markdown:
-    name: Property-based Markdown (${{ matrix.target-framework }})
+    name: Property-based Markdown (net10.0)
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
       CONSOLE_MARKDOWN_RENDERER_PROPERTY_TEST_BUDGET: scheduled
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-        - target-framework: net8.0
-        - target-framework: net10.0
+      TARGET_FRAMEWORK: net10.0
     steps:
     - name: Checkout
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -29,29 +29,41 @@ jobs:
     - name: Setup .NET
       uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
       with:
-        dotnet-version: |
-          8.0.x
-          10.0.x
+        dotnet-version: 10.0.x
     - name: Restore
       run: dotnet restore ConsoleMarkdownRenderer.Spectre.Tests
     - name: Build
-      run: dotnet build --configuration Release --framework ${{ matrix.target-framework }} --no-restore ConsoleMarkdownRenderer.Spectre.Tests
+      run: dotnet build --configuration Release --framework "$TARGET_FRAMEWORK" --no-restore ConsoleMarkdownRenderer.Spectre.Tests
+    # Pick the seed here (rather than letting the tests pick one) so it is in the log even if the
+    # command timeout kills the test host before any test result is written.
+    - name: Select run seed
+      shell: bash
+      env:
+        SEED_INPUT: ${{ inputs.seed }}
+      run: |
+        seed="${SEED_INPUT:-$(shuf -i 0-2147483646 -n 1)}"
+        if ! [[ "$seed" =~ ^-?[0-9]+$ ]]; then
+          echo "::error title=Invalid run seed::'$seed' is not an integer."
+          exit 1
+        fi
+        echo "::notice title=Property test run seed::$seed (replay with CONSOLE_MARKDOWN_RENDERER_PROPERTY_TEST_SEED=$seed CONSOLE_MARKDOWN_RENDERER_PROPERTY_TEST_BUDGET=scheduled)"
+        echo "CONSOLE_MARKDOWN_RENDERER_PROPERTY_TEST_SEED=$seed" >> "$GITHUB_ENV"
     - name: Run property-based robustness suite
       shell: bash
       run: |
         set +e
         timeout --signal=TERM --kill-after=30s 8m \
-          dotnet test --configuration Release --framework ${{ matrix.target-framework }} --no-build --no-restore \
+          dotnet test --configuration Release --framework "$TARGET_FRAMEWORK" --no-build --no-restore \
           --filter 'FullyQualifiedName~PropertyBasedMarkdownSuiteTests' \
           --logger "console;verbosity=detailed" \
-          --logger "trx;LogFileName=property-based-markdown-${{ matrix.target-framework }}.trx" \
+          --logger "trx;LogFileName=property-based-markdown-$TARGET_FRAMEWORK.trx" \
           --results-directory TestResults \
           ConsoleMarkdownRenderer.Spectre.Tests
         test_exit_code=$?
         set -e
 
         if [ "$test_exit_code" -eq 124 ]; then
-          echo "::error title=Scheduled robustness command timed out::The focused test command exceeded its 8-minute budget. This is separate from an MSTest [Timeout] failure, which is reported in the test output."
+          echo "::error title=Scheduled robustness command timed out::The focused test command exceeded its 8-minute budget for run seed $CONSOLE_MARKDOWN_RENDERER_PROPERTY_TEST_SEED. This is separate from an MSTest [Timeout] failure, which is reported in the test output."
         fi
 
         exit "$test_exit_code"
@@ -59,6 +71,6 @@ jobs:
       if: failure()
       uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
       with:
-        name: property-based-markdown-${{ matrix.target-framework }}-diagnostics
+        name: property-based-markdown-${{ env.TARGET_FRAMEWORK }}-diagnostics
         path: TestResults
         if-no-files-found: warn
