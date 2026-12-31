@@ -85,7 +85,7 @@
 | [github/codeql-action/analyze](https://github.com/github/codeql-action) | `v4.39.4` | `v4.39.7` | [Diff](https://github.com/github/codeql-action/compare/v4.39.4...v4.39.7) |
 | [codecov/codecov-action](https://github.com/codecov/codecov-action) | `v7.1.1` | `v7.2.0` | [Diff](https://github.com/codecov/codecov-action/compare/v7.1.1...v7.2.0) |
 
-- [#aw_mirror](https://github.com/boxofyellow/ConsoleMarkdownRenderer/pull/#aw_mirror): Bump `codecov/codecov-action` from v7.1.1 to v7.2.0.
+- [#435](https://github.com/boxofyellow/ConsoleMarkdownRenderer/pull/435): Bump `codecov/codecov-action` from v7.1.1 to v7.2.0.
 - [#430](https://github.com/boxofyellow/ConsoleMarkdownRenderer/pull/430): Upgrade Spectre.Console, Cli, Json, and Testing to 0.58.0 on `net10.0` to pick up narrow-terminal rendering fixes; keep `net8.0` on 0.57.2.
 - [#419](https://github.com/boxofyellow/ConsoleMarkdownRenderer/pull/419): Bump Markdig from 1.6.0 to 1.8.0.
 - [#413](https://github.com/boxofyellow/ConsoleMarkdownRenderer/pull/413): Bump `github/codeql-action/init` and `github/codeql-action/analyze` from 4.39.5 to 4.39.7.
