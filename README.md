@@ -177,20 +177,6 @@ options.Headers.Add(FigletTextStyle.Create(
     foreground: TextColor.Blue));    // applies to '##' (H2)
 ```
 
-To render a level as a titled rule instead, assign a `RuleHeaderStyle`:
-
-```csharp
-var options = new DisplayOptions();
-options.Headers.Add(new RuleHeaderStyle(
-    justification: TextJustification.Center,
-    foreground: TextColor.White,
-    border: RuleBorder.Double)
-{
-    Background = TextColor.Blue,
-    Decoration = TextDecoration.Bold,
-});                                  // applies to '##' (H2)
-```
-
 > [!Note]
 > The types within the Support namespace are not intended for public consumption. They are used internally to implement the rendering logic and may change without notice.
 > If you find yourself needing to use them, please open an issue and we can discuss whether they should be promoted to public API.
