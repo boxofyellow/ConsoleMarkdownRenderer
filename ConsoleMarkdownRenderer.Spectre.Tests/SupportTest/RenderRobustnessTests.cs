@@ -15,6 +15,18 @@ public class RenderRobustnessTests : ConsoleTestBase
     public void RenderRobustness_PassesForKnownGoodInput(int width, string markdown, string caseLabel)
         => this.AssertRendersRobustly(markdown, options: null, width, caseLabel);
 
+#if NET10_0_OR_GREATER
+    // The pinned Spectre.Console 0.57.2 still hangs on net8.0 (#316).
+    [Timeout(TestTimeouts.Render)]
+    [TestMethod]
+    public void RenderRobustness_PassesForEmojiInNarrowListItem()
+        => this.AssertRendersRobustly(
+            "- Hello :smile: world :-)\n  \n",
+            options: null,
+            RenderRobustness.NarrowWidth,
+            caseLabel: nameof(RenderRobustness_PassesForEmojiInNarrowListItem));
+#endif
+
     // Regression coverage for #300: an unclosed, empty fenced code block used to throw a
     // NullReferenceException while rendering. Exercise both shared widths so a future regression
     // that only surfaces during wrapping/truncation is also caught.

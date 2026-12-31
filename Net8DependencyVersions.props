@@ -8,6 +8,7 @@
   <PropertyGroup>
     <Net8MicrosoftExtensionsHttpVersion>$([System.String]::Copy('10.0.15'))</Net8MicrosoftExtensionsHttpVersion>
     <Net8MicrosoftSourceLinkGitHubVersion>$([System.String]::Copy('10.0.404'))</Net8MicrosoftSourceLinkGitHubVersion>
+    <Net8SpectreConsoleVersion>$([System.String]::Copy('0.57.2'))</Net8SpectreConsoleVersion>
   </PropertyGroup>
 
 </Project>

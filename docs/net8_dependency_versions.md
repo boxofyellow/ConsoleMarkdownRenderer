@@ -15,6 +15,8 @@ Dependabot does not understand this split. It sees an outdated version and propo
 
 Dependabot `ignore` rules cannot fix this. They match on package name only, so ignoring the `net8.0` line would also block updates to the `net10.0` line, which uses the same package name.
 
+Spectre.Console 0.58.0 falls back to its .NET Standard 2.0 build on `net8.0`, bringing in `Microsoft.Bcl.AsyncInterfaces` and `Microsoft.Bcl.TimeProvider` 11.x, which emit unsupported-framework warnings. Keep `Spectre.Console`, `Spectre.Console.Json`, `Spectre.Console.Testing`, and `Spectre.Console.Cli` on the same `Net8SpectreConsoleVersion` pin (0.57.2), because the companion packages require at least their own version of `Spectre.Console`.
+
 ## How it works
 
 There are two parts. The first stops Dependabot from proposing these updates. The second makes sure an incompatible version fails the build if it gets in anyway.

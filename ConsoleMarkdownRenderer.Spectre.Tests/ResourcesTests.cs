@@ -97,10 +97,22 @@ public class ResourcesTests : ConsoleTestBase
 
     private string GetResourceContent(string name, string extension)
     {
-        string path = Path.Combine(c_resources, Path.ChangeExtension(name, extension));
-        using var steam = GetType().Assembly.GetManifestResourceStream(path);
-        Assert.IsNotNull(steam, $"Failed to find resource for {path}");
-        using var reader = new StreamReader(steam);
+        var assembly = GetType().Assembly;
+        var fileName = Path.ChangeExtension(name, extension);
+        var path = Path.Combine(c_resources, fileName);
+#if NET8_0
+        if (extension == "txt")
+        {
+            var frameworkPath = Path.Combine(c_resources, "net8.0", fileName);
+            if (assembly.GetManifestResourceInfo(frameworkPath) is not null)
+            {
+                path = frameworkPath;
+            }
+        }
+#endif
+        using var stream = assembly.GetManifestResourceStream(path);
+        Assert.IsNotNull(stream, $"Failed to find resource for {path}");
+        using var reader = new StreamReader(stream);
         return reader.ReadToEnd();
     }
     private const string c_resources = "resources";
