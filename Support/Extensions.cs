@@ -25,7 +25,11 @@ internal static class Extensions
          => headerStyle switch
         {
             TextStyle t => new SpectreTextStyle(ToSpectreDecoration(t.Decoration), t.Foreground?.ToSpectreColor(), t.Background?.ToSpectreColor()),
-            RuleHeaderStyle r => new SpectreRuleHeaderStyle(r.Justification?.ToSpectreJustify(), r.Foreground?.ToSpectreColor(), r.Border?.ToSpectreBoxBorder()),
+            RuleHeaderStyle r => new SpectreRuleHeaderStyle(r.Justification?.ToSpectreJustify(), r.Foreground?.ToSpectreColor(), r.Border?.ToSpectreBoxBorder())
+            {
+                Background = r.Background?.ToSpectreColor(),
+                Decoration = r.Decoration.ToSpectreDecoration(),
+            },
             FigletTextStyle f => SpectreFigletTextStyle.Create(f.Justification?.ToSpectreJustify(), f.Foreground?.ToSpectreColor(), f.FontPath, f.Font),
             _ => throw new ArgumentException($"Unknown {nameof(IHeaderStyle)} implementation type {headerStyle.GetType().FullName}"),
         };
@@ -34,7 +38,11 @@ internal static class Extensions
         => spectreHeaderStyle switch
         {
             SpectreTextStyle t => new TextStyle(ToTextDecoration(t.Decoration), t.Foreground?.ToTextColor(), t.Background?.ToTextColor()),
-            SpectreRuleHeaderStyle r => new RuleHeaderStyle(r.Justification?.ToTextJustification(), r.Foreground?.ToTextColor(), r.Border?.ToRuleBorder()),
+            SpectreRuleHeaderStyle r => new RuleHeaderStyle(r.Justification?.ToTextJustification(), r.Foreground?.ToTextColor(), r.Border?.ToRuleBorder())
+            {
+                Background = r.Background?.ToTextColor(),
+                Decoration = r.Decoration.ToTextDecoration(),
+            },
             SpectreFigletTextStyle f => FigletTextStyle.Create(f.Justification?.ToTextJustification(), f.Foreground?.ToTextColor(), f.FontPath, f.Font),
             _ => throw new ArgumentException($"Unknown {nameof(ISpectreHeaderStyle)} implementation type {spectreHeaderStyle.GetType().FullName}"),
         };

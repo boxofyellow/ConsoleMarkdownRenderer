@@ -86,6 +86,21 @@ public class HeaderStyleJsonConverterTest
 
     [Timeout(TestTimeouts.Unit)]
     [TestMethod]
+    public void Can_Round_Trip_Styled_SpectreRuleHeaderStyle()
+        => TestJsonHelper.RoundTrip<ISpectreHeaderStyle>(
+            $$"""
+            {
+                "{{SpectreHeaderStyleJsonConverter.TypeDiscriminator}}": "{{nameof(SpectreRuleHeaderStyle)}}",
+                "{{nameof(SpectreRuleHeaderStyle.Background)}}": { "Named": "{{nameof(Color.Blue)}}" },
+                "{{nameof(SpectreRuleHeaderStyle.Decoration)}}": {{(int)(Decoration.Bold | Decoration.Underline)}}
+            }
+            """,
+            new SpectreRuleHeaderStyle { Background = Color.Blue, Decoration = Decoration.Bold | Decoration.Underline },
+            _options,
+            assertNoDefaultEnums: false);
+
+    [Timeout(TestTimeouts.Unit)]
+    [TestMethod]
     public void Can_Deserialize_HeaderStyle_For_SpectreRuleHeaderStyle()
         => TestJsonHelper.RoundTrip<ISpectreHeaderStyle>(
             $$"""
