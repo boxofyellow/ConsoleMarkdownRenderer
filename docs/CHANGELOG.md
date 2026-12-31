@@ -13,10 +13,10 @@
     ```
   - Before (foreground only)
 
-    <img src="./rule-heading-before.svg" alt="White Overview title between double lines" />
+    <img src="https://github.com/user-attachments/assets/482854ed-b1ab-4054-8f27-45968030ff64" alt="White Overview title between double lines" />
   - After (blue background, bold and underline)
 
-    <img src="./rule-heading-after.svg" alt="Bold underlined Overview on blue, with the same double lines" />
+    <img src="https://github.com/user-attachments/assets/5ebf1123-51cf-45e7-b930-71c1fb87cb27" alt="Bold underlined Overview on blue, with the same double lines" />
 
 - [#428](https://github.com/boxofyellow/ConsoleMarkdownRenderer/pull/428): Render document-leading TOML front matter as styled text, preserving the `+++` fences without applying the metadata.
   - ```markdown
