@@ -3,6 +3,22 @@
 ## Upcoming Changes
 
 ### :art: Renderers :art:
+- [#432](https://github.com/boxofyellow/ConsoleMarkdownRenderer/pull/432): On .NET 8, narrow paragraphs, lists, table cells and code blocks no longer hang on wide characters. Only text elements too wide for an empty line are replaced with `…`.
+  - ```markdown
+    - :smile: 中
+    ```
+  - Rendered at 10 columns:
+    ```text
+    - …
+      …
+    ```
+  - Before (rendering did not finish)
+
+    <img src="{{ ** Placeholder for before ** }}" alt="No completed output for the narrow list on .NET 8" />
+  - After
+
+    <img src="{{ ** Placeholder for after ** }}" alt="Two ellipses on successive lines of the same list item at 10 columns" />
+
 - [#429](https://github.com/boxofyellow/ConsoleMarkdownRenderer/pull/429): Set `Background` and `Decoration` on a `RuleHeaderStyle` or `SpectreRuleHeaderStyle` to style the title independently of the border.
   - ```markdown
     # Overview

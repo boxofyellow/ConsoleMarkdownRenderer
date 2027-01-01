@@ -58,6 +58,11 @@ public class CorpusMutationSuiteTests : ConsoleTestBase
                 yield return mutation;
             }
         }
+
+        // Keep the original #315 and #316 inputs independent of resource names
+        // and sort order, without replacing any of the rotating nesting cases.
+        yield return CreateCase("#315", "Nesting", "ListItem", WrapInListItem(SplitLines("私は**「重要」**だと思う\n\n中文**“加粗”**文字\n")));
+        yield return CreateCase("#316", "Nesting", "ListItem", WrapInListItem(SplitLines("Hello :smile: world :-)\n")));
     }
 
     private static IEnumerable<MutationCase> BuildFixtureMutations(Fixture fixture, int fixtureIndex)

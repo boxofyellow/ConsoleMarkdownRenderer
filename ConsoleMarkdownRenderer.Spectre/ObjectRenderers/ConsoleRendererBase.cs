@@ -177,7 +177,7 @@ internal abstract partial class ConsoleRendererBase : RendererBase
             EndHtmlInlineStyleImplementation();
         }
 
-        Peek(m_frames).AddRow(new Markup(m_inlineContent.ToString(), CurrentStyle));
+        Peek(m_frames).AddRow(new Markup(m_inlineContent.ToString(), CurrentStyle).WithSafeWrapping());
         m_inlineContent.Clear();
         m_inlineOwner = null;
     }
@@ -216,7 +216,7 @@ internal abstract partial class ConsoleRendererBase : RendererBase
 
         var body = Environment.NewLine + string.Join(Environment.NewLine, lines) + Environment.NewLine;
 
-        Peek(m_frames).AddRow(new BackgroundFillRenderable(new Text(body, style), style));
+        Peek(m_frames).AddRow(new BackgroundFillRenderable(new Text(body, style).WithSafeWrapping(), style));
     }
 
     protected void PushStyleImplementation(Style style) => m_styles.Push(style);

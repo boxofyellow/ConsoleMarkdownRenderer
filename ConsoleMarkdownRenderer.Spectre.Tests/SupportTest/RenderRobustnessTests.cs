@@ -15,17 +15,45 @@ public class RenderRobustnessTests : ConsoleTestBase
     public void RenderRobustness_PassesForKnownGoodInput(int width, string markdown, string caseLabel)
         => this.AssertRendersRobustly(markdown, options: null, width, caseLabel);
 
-#if NET10_0_OR_GREATER
-    // The pinned Spectre.Console 0.57.2 still hangs on net8.0 (#316).
+    // Two leading Hangul Jamo form a single text element that Spectre measures as four cells.
+    private const string Jamo = "\u1100\u1100";
+    private const string Table = "| X |\n|---:|\n| 中 |";
+    private const string Code = "```\n中\n```";
+    private const string Json = "```json\n{\"a\":\"中\"}\n```";
+
     [Timeout(TestTimeouts.Render)]
     [TestMethod]
-    public void RenderRobustness_PassesForEmojiInNarrowListItem()
-        => this.AssertRendersRobustly(
-            "- Hello :smile: world :-)\n  \n",
+    [DataRow( 3, "中",        "…")]
+    [DataRow( 4, "中",        "中")]
+    [DataRow( 4, Jamo,        "…")]
+    [DataRow( 5, Jamo,        "…")]
+    [DataRow( 6, Jamo,        Jamo)]
+    [DataRow( 9, Table,       "…")]
+    [DataRow(10, Table,       "中")]
+    [DataRow( 5, Code,        "…")]
+    [DataRow( 6, Code,        "中")]
+    [DataRow( 5, Json,        "…")]
+    [DataRow( 6, Json,        "中")]
+    [DataRow(10, "- :smile:", "…")]
+    [DataRow(11, "- :smile:", "😄")]
+    public void RenderRobustness_WideGlyphsOnlyReplacedWhenTheyCannotFit(int width, string markdown, string expected)
+    {
+        var options = new SpectreDisplayOptions { ShowFencedCodeBlockInfo = false };
+        this.AssertRendersRobustly(markdown, options, width, nameof(RenderRobustness_WideGlyphsOnlyReplacedWhenTheyCannotFit));
+        Assert.Contains(expected, ConsoleUnderTest.Output);
+    }
+
+    [Timeout(TestTimeouts.Render)]
+    [TestMethod]
+    public void RenderRobustness_NarrowCodeRetainsLiteralTextAndPadding()
+    {
+        this.AssertRendersRobustly(
+            "```\n:smile:中\n```",
             options: null,
-            RenderRobustness.NarrowWidth,
-            caseLabel: nameof(RenderRobustness_PassesForEmojiInNarrowListItem));
-#endif
+            width: 5,
+            caseLabel: nameof(RenderRobustness_NarrowCodeRetainsLiteralTextAndPadding));
+        AssertCrossPlatStringMatch("   \n   \n:  \ns  \nm  \ni  \nl  \ne  \n:  \n…  \n   \n", ConsoleUnderTest.Output);
+    }
 
     // Regression coverage for #300: an unclosed, empty fenced code block used to throw a
     // NullReferenceException while rendering. Exercise both shared widths so a future regression
