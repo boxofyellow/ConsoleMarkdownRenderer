@@ -18,7 +18,7 @@ internal class ConsoleCodeBlockRenderer : ConsoleObjectRendererBase<CodeBlock>
             && string.Equals(fenced.Info, "json", StringComparison.OrdinalIgnoreCase)
             && TryCreateJsonText(obj, renderer.Options, out var jsonText))
         {
-            renderer.AddRenderable(jsonText);
+            renderer.AddRenderable(jsonText.WithSafeWrapping());
         }
         else
         {

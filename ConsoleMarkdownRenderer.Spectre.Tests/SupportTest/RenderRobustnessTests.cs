@@ -15,20 +15,44 @@ public class RenderRobustnessTests : ConsoleTestBase
     public void RenderRobustness_PassesForKnownGoodInput(int width, string markdown, string caseLabel)
         => this.AssertRendersRobustly(markdown, options: null, width, caseLabel);
 
-    // The two list mutations in #316 and #315 leave one cell for text at the narrow width.
-    private const string EmojiList = "- Hello :smile: world :-)\n  \n";
-    private const string CjkList = "- 私は**「重要」**だと思う\n  \n  中文**“加粗”**文字\n  \n";
+    // Two leading Hangul Jamo form a single text element that Spectre measures as four cells.
+    private const string Jamo = "\u1100\u1100";
+    private const string Table = "| X |\n|---:|\n| 中 |";
+    private const string Code = "```\n中\n```";
+    private const string Json = "```json\n{\"a\":\"中\"}\n```";
 
     [Timeout(TestTimeouts.Render)]
     [TestMethod]
-    [DataRow(RenderRobustness.NarrowWidth, EmojiList, "…")]
-    [DataRow(RenderRobustness.WideWidth,   EmojiList, "😄")]
-    [DataRow(RenderRobustness.NarrowWidth, CjkList,   "…")]
-    [DataRow(RenderRobustness.WideWidth,   CjkList,   "中")]
-    public void RenderRobustness_PassesForWideGlyphsInListItems(int width, string markdown, string expected)
+    [DataRow( 3, "中",        "…")]
+    [DataRow( 4, "中",        "中")]
+    [DataRow( 4, Jamo,        "…")]
+    [DataRow( 5, Jamo,        "…")]
+    [DataRow( 6, Jamo,        Jamo)]
+    [DataRow( 9, Table,       "…")]
+    [DataRow(10, Table,       "中")]
+    [DataRow( 5, Code,        "…")]
+    [DataRow( 6, Code,        "中")]
+    [DataRow( 5, Json,        "…")]
+    [DataRow( 6, Json,        "中")]
+    [DataRow(10, "- :smile:", "…")]
+    [DataRow(11, "- :smile:", "😄")]
+    public void RenderRobustness_WideGlyphsOnlyReplacedWhenTheyCannotFit(int width, string markdown, string expected)
     {
-        this.AssertRendersRobustly(markdown, options: null, width, nameof(RenderRobustness_PassesForWideGlyphsInListItems));
+        var options = new SpectreDisplayOptions { ShowFencedCodeBlockInfo = false };
+        this.AssertRendersRobustly(markdown, options, width, nameof(RenderRobustness_WideGlyphsOnlyReplacedWhenTheyCannotFit));
         Assert.Contains(expected, ConsoleUnderTest.Output);
+    }
+
+    [Timeout(TestTimeouts.Render)]
+    [TestMethod]
+    public void RenderRobustness_NarrowCodeRetainsLiteralTextAndPadding()
+    {
+        this.AssertRendersRobustly(
+            "```\n:smile:中\n```",
+            options: null,
+            width: 5,
+            caseLabel: nameof(RenderRobustness_NarrowCodeRetainsLiteralTextAndPadding));
+        AssertCrossPlatStringMatch("   \n   \n:  \ns  \nm  \ni  \nl  \ne  \n:  \n…  \n   \n", ConsoleUnderTest.Output);
     }
 
     // Regression coverage for #300: an unclosed, empty fenced code block used to throw a

@@ -3,7 +3,7 @@
 ## Upcoming Changes
 
 ### :art: Renderers :art:
-- [#432](https://github.com/boxofyellow/ConsoleMarkdownRenderer/pull/432): On .NET 8, a narrow list item no longer hangs when an emoji or a CJK character cannot fit. A single remaining cell shows `…`; two cells still show the character.
+- [#432](https://github.com/boxofyellow/ConsoleMarkdownRenderer/pull/432): On .NET 8, narrow paragraphs, lists, table cells and code blocks no longer hang on wide characters. Only text elements too wide for an empty line are replaced with `…`.
   - ```markdown
     - :smile: 中
     ```

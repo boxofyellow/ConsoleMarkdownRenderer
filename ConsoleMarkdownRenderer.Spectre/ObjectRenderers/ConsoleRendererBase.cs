@@ -177,13 +177,7 @@ internal abstract partial class ConsoleRendererBase : RendererBase
             EndHtmlInlineStyleImplementation();
         }
 
-        var text = m_inlineContent.ToString();
-#if NET8_0
-        IRenderable inline = m_lists.Count > 0 ? new ListItemMarkup(text, CurrentStyle) : new Markup(text, CurrentStyle);
-#else
-        IRenderable inline = new Markup(text, CurrentStyle);
-#endif
-        Peek(m_frames).AddRow(inline);
+        Peek(m_frames).AddRow(new Markup(m_inlineContent.ToString(), CurrentStyle).WithSafeWrapping());
         m_inlineContent.Clear();
         m_inlineOwner = null;
     }
@@ -222,7 +216,7 @@ internal abstract partial class ConsoleRendererBase : RendererBase
 
         var body = Environment.NewLine + string.Join(Environment.NewLine, lines) + Environment.NewLine;
 
-        Peek(m_frames).AddRow(new BackgroundFillRenderable(new Text(body, style), style));
+        Peek(m_frames).AddRow(new BackgroundFillRenderable(new Text(body, style).WithSafeWrapping(), style));
     }
 
     protected void PushStyleImplementation(Style style) => m_styles.Push(style);
