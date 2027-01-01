@@ -780,6 +780,39 @@ public class MarkdownRendererTests : ConsoleTestBase
 
     [Timeout(TestTimeouts.Render)]
     [TestMethod]
+    public void RendererTests_AlertWithOnlyRoomForTheBorder()
+    {
+        var markdown = GetResourceContent("zeroWidthAlert", "md");
+        var options = new SpectreDisplayOptions { AlertPanelBorder = BoxBorder.Heavy };
+        var renderer = new MarkdownRenderer();
+        var root = renderer.Render(markdown, options).Root;
+        Assert.IsNotNull(root);
+
+        NewConsole(4).Write(root);
+        AssertCrossPlatStringMatch("┏┓\n┗┛\n", ConsoleUnderTest.Output);
+
+        // Reusing the renderable at a wider width must still show the body.
+        NewConsole().Write(root);
+        Assert.Contains("┃ x", ConsoleUnderTest.Output);
+
+        options.AlertPanelBorder = BoxBorder.None;
+        NewConsole(4).Write(renderer.Render(markdown, options).Root!);
+        Assert.Contains("…", ConsoleUnderTest.Output);
+    }
+
+    [Timeout(TestTimeouts.Render)]
+    [TestMethod]
+    [DataRow(4,  "```txt\nx\n```\n",     "  \n  \n")]
+    [DataRow(4,  "$$\nx\n$$\n",          "  \n  \n")]
+    [DataRow(11, "- > [!NOTE]\n  > x\n", "- ╭╮     \n  ╰╯     \n")]
+    public void RendererTests_PanelWithNoInteriorWidth(int width, string markdown, string expected)
+    {
+        NewConsole(width).Write(new MarkdownRenderer().Render(markdown).Root!);
+        AssertCrossPlatStringMatch(expected, ConsoleUnderTest.Output);
+    }
+
+    [Timeout(TestTimeouts.Render)]
+    [TestMethod]
     public void RendererTests_MathBlockUsesPanelBorderWhenLabelSet()
     {
         const string markdown = "$$\n\\int_0^1 x^2 dx\n$$";

@@ -3,6 +3,22 @@
 ## Upcoming Changes
 
 ### :art: Renderers :art:
+- [#437](https://github.com/boxofyellow/ConsoleMarkdownRenderer/pull/437): On .NET 8, alerts, labeled code blocks and math panels no longer hang when only the borders fit.
+  - ```markdown
+    > [!NOTE]
+    > x
+    ```
+  - Rendered at four columns:
+    ```text
+    ╭╮
+    ╰╯
+    ```
+  - Before (rendering did not finish)
+
+    <img src="{{ ** Placeholder for before ** }}" alt="No completed output for the four-column alert on .NET 8" />
+  - After
+
+    <img src="{{ ** Placeholder for after ** }}" alt="Top and bottom corners of the alert when no space is left inside" />
 - [#429](https://github.com/boxofyellow/ConsoleMarkdownRenderer/pull/429): Set `Background` and `Decoration` on a `RuleHeaderStyle` or `SpectreRuleHeaderStyle` to style the title independently of the border.
   - ```markdown
     # Overview

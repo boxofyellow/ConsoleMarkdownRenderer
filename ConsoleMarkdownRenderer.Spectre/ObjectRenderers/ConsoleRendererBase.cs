@@ -75,6 +75,12 @@ internal abstract partial class ConsoleRendererBase : RendererBase
         if (m_frames.Any())
         {
             IRenderable renderable = transform?.Invoke(table) ?? table;
+#if NET8_0
+            if (renderable is Panel panel)
+            {
+                renderable = new NarrowPanelRenderable(panel);
+            }
+#endif
             Peek(m_frames).AddRow(renderable);
         }
     }
